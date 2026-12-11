@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% macro section_nav() %}
+      <nav aria-label="Sections">
+        <ul class="nav-list">
+          <li><a href="{{ root }}">Home</a></li>
+{% for p in site.pages %}
+          <li><a href="{{ root }}{{ p.slug }}/"{% if p.slug == page.slug %} aria-current="page"{% endif %}>{{ p.title }}<span class="nav-count">{{ p.entries|length }}</span></a></li>
+{% endfor %}
+        </ul>
+      </nav>
+{% endmacro %}
+{% block title %}{{ page.title }} · {{ site.title }}{% endblock %}
+{% block body %}
+  <div class="layout">
+    <details class="nav-mobile">
+      <summary>Sections</summary>
+{{ section_nav() }}
+    </details>
+    <aside class="nav-desktop">
+{{ section_nav() }}
+    </aside>
+    <main id="main" class="content">
+      <header class="page-header">
+        <h1>{{ page.title }}</h1>
+        <p class="lead">{{ page.description_html }}</p>
+        <p class="meta">
+          {{ page.entries|length }} {{ "entry" if page.entries|length == 1 else "entries" }}
+          &middot; <a href="https://github.com/{{ repo }}/blob/{{ branch }}/README.md#{{ page.anchor }}">View in README.md</a>
+        </p>
+{% if page.subsections|length > 1 %}
+        <nav class="on-this-page" aria-label="On this page">
+          <ul>
+{% for h in page.subsections %}
+            <li><a href="#{{ h.anchor }}">{{ h.text }}</a></li>
+{% endfor %}
+          </ul>
+        </nav>
+{% endif %}
+      </header>
+      <div class="markdown">
+{{ page.body_html }}
+      </div>
+      <nav class="pager" aria-label="Previous and next sections">
+{% if prev %}
+        <a class="pager-prev" href="{{ root }}{{ prev.slug }}/"><span>Previous</span>{{ prev.title }}</a>
+{% endif %}
+{% if next %}
+        <a class="pager-next" href="{{ root }}{{ next.slug }}/"><span>Next</span>{{ next.title }}</a>
+{% endif %}
+      </nav>
+    </main>
+  </div>
+{% endblock %}
