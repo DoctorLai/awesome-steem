@@ -277,13 +277,26 @@ Witnesses produce Steem blocks. Each account can vote for up to 30 witnesses, we
 
 steem-js and steem-python both default to `https://api.steemit.com`, the RPC node run by Steemit Inc.
 
+### RPC nodes by @justyy
+
+Run by [@justyy](https://steemit.com/@justyy). The load balancers and the Cloudflare Snippet forward each request to a healthy RPC node.
+
+- `https://api.justyy.com` - RPC node.
+- `https://api2.justyy.com` - RPC node.
+- `https://api3.justyy.com` - RPC node.
+- `https://api.steemyy.com` - Load balancer in London, running [Steem Load Balancer](https://github.com/DoctorLai/steem-load-balancer).
+- `https://api2.steemyy.com` - Cloudflare Snippet, running [steem-proxy-cloudflare](https://github.com/DoctorLai/steem-proxy-cloudflare).
+- `https://steem.justyy.com` - Load balancer in New York, running [Steem Load Balancer](https://github.com/DoctorLai/steem-load-balancer).
+
+### Node lists and tools
+
 - [List of RPC nodes](https://github.com/DoctorLai/simple-steem-docker/blob/main/steem-rpc-nodes.txt) - Public RPC endpoints, plus a separate list of broken ones. By [@justyy](https://steemit.com/@justyy).
 - [List of seed nodes](https://github.com/DoctorLai/simple-steem-docker/blob/main/steem-seed-nodes.txt) - `p2p-seed-node` lines for steemd's `config.ini`. By [@justyy](https://steemit.com/@justyy).
 - [Steem API Node Status](https://steemyy.com/node-status.php) - Status of public RPC nodes. By [@justyy](https://steemit.com/@justyy).
 - [Seed/RPC Nodes Testing](https://ecosynthesizer.com/steem/nodes) - By [@symbionts](https://steemit.com/@symbionts).
 - [Steem Seed Nodes Check](https://steemworld.org/seed-nodes-check) - By [@steemchiller](https://steemit.com/@steemchiller).
 - [Steem API Monitor](https://api.steemapps.com/index.html) - By [@greece-lover](https://steemit.com/@greece-lover).
-- [Steem Load Balancer](https://steemit.com/hive-102132/@justyy/open-sourcing-steem-load-balancer-and-introduce-steem-justyy-com) - Load-balancing proxy for RPC nodes. It serves the public node `https://steem.justyy.com`. By [@justyy](https://steemit.com/@justyy). ([code](https://github.com/DoctorLai/steem-load-balancer))
+- [Steem Load Balancer](https://steemit.com/hive-102132/@justyy/open-sourcing-steem-load-balancer-and-introduce-steem-justyy-com) - Load-balancing proxy for RPC nodes that you can run yourself. By [@justyy](https://steemit.com/@justyy). ([code](https://github.com/DoctorLai/steem-load-balancer))
 
 ## Infrastructure
 <!-- page: infrastructure -->

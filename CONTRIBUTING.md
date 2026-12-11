@@ -17,6 +17,7 @@ If you can't open a pull request, [suggest a resource](https://github.com/doctor
 ```
 
 - Start with a link to the resource, then ` - ` and a short description that ends with a period.
+- For a value to copy rather than a page to visit, such as an RPC node URL or a bot command, start with it in backticks instead of a link: ``- `https://api.example.com` - RPC node.``
 - Credit the author's Steem account with `By [@account](https://steemit.com/@account).` when you know it.
 - Put extra links last, in parentheses, for example `([code](https://github.com/owner/repo))`.
 - Describe what the resource does. Leave out marketing claims.
