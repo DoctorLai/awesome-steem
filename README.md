@@ -1,274 +1,367 @@
-# awesome-steem
-![](https://steemyy.com/images/steem-crypto.png)
-> A curated list of awesome Steem resources. The latest version is on [https://doctorlai.github.io/awesome-steem/](https://doctorlai.github.io/awesome-steem/)
+# Awesome Steem
 
-- [awesome-steem](#awesome-steem)
-  - [Steem source code](#steem-source-code)
-  - [Frontends](#frontends)
-    - [Generic](#generic)
-  - [Block Explorers](#block-explorers)
-  - [Common Operations for Steemians](#common-operations-for-steemians)
-    - [Delegate Steem Power](#delegate-steem-power)
-    - [Vote or Proxy a Witness](#vote-or-proxy-a-witness)
-  - [Documentation](#documentation)
-  - [Communication channels](#communication-channels)
-  - [Introduction](#introduction)
-  - [Infrastructure](#infrastructure)
-  - [SDKs](#sdks)
-  - [Tools / Utilities](#tools--utilities)
-  - [dApps](#dapps)
-  - [DeFi](#defi)
-    - [Exchanges that support STEEM](#exchanges-that-support-steem)
-    - [Exchanges that support SBD](#exchanges-that-support-sbd)
-    - [Rent Steem Power](#rent-steem-power)
-    - [Swap Tools](#swap-tools)
-  - [Services](#services)
-    - [Steem DAO](#steem-dao)
-    - [Tokens](#tokens)
-    - [Steem Bots](#steem-bots)
-      - [Comment Bots](#comment-bots)
-  - [Contribute](#contribute)
+[![Pages](https://github.com/doctorlai/awesome-steem/actions/workflows/pages.yml/badge.svg)](https://github.com/doctorlai/awesome-steem/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/github/license/doctorlai/awesome-steem)](LICENSE)
 
-## Steem source code
+<p align="center">
+  <img src="https://steemyy.com/images/steem-crypto.png" alt="Steem logo" width="160">
+</p>
 
-Steem node implementation.
+A curated list of resources for the [Steem](https://steem.com) blockchain: frontends, wallets, block explorers, tools, exchanges, witness tools, RPC nodes, and SDKs.
 
-- [Steem on Github repository](https://github.com/steemit/steem) - This is where most of the development takes place.
-- [Steem Deep Wiki](https://deepwiki.com/steemit/steem) - AI Generated Documentation.
+The list is also published at <https://doctorlai.github.io/awesome-steem/>, with one page per section. For example, [RPC and Seed Nodes](https://doctorlai.github.io/awesome-steem/rpc_nodes/) is at `/rpc_nodes/`.
 
-### Prebuilt Steemd Images
-[@justyy](https://steemit.com/@justyy) provides the [prebuilt steemd images](https://hub.docker.com/r/justyy/steem/tags), for example, you can:
+To add or fix an entry, read the [contribution guidelines](CONTRIBUTING.md) and open a pull request that edits this file.
+
+## Contents
+
+<!-- toc -->
+- [Documentation](#documentation)
+- [Frontends](#frontends)
+- [Wallets](#wallets)
+- [Accounts](#accounts)
+- [Block Explorers](#block-explorers)
+- [Tools](#tools)
+- [Browser Extensions](#browser-extensions)
+- [dApps](#dapps)
+- [Bots](#bots)
+- [Steem Power](#steem-power)
+- [Exchanges](#exchanges)
+- [DeFi](#defi)
+- [Steem DAO](#steem-dao)
+- [Witnesses](#witnesses)
+- [RPC and Seed Nodes](#rpc-and-seed-nodes)
+- [Infrastructure](#infrastructure)
+- [SDKs](#sdks)
+- [Source Code](#source-code)
+- [Community](#community)
+<!-- tocstop -->
+
+## Documentation
+<!-- page: documentation -->
+
+*Official websites and documentation for Steem.*
+
+- [Steem](https://steem.com) - Official website of the Steem blockchain.
+- [Steem Developer Portal](https://developers.steem.io/) - JSON-RPC reference for every API method and broadcast operation.
+- [Steem Glossary](https://developers.steem.io/glossary/#chain-basics) - Definitions of common Steem terms.
+- [Steem Docs](https://steemit.github.io/docs/) - Documentation for the Steem blockchain, published by Steemit.
+
+## Frontends
+<!-- page: frontends -->
+
+*Websites for reading, writing, and voting on Steem posts.*
+
+- [Steemit](https://steemit.com) - Official frontend, run by Steemit Inc. ([code](https://github.com/steemit/condenser))
+- [Steemit Dev](https://steemitdev.com) - Testing and development frontend, run by Steemit Inc.
+- [SteemPro](https://www.steempro.com/) - By [@faisalamin](https://steemit.com/@faisalamin).
+- [Boylikegirl](https://boylikegirl.club/community) - By [@boylikegirl](https://steemit.com/@boylikegirl).
+- [SteemX](https://steemx.org/) - By [@bountyking5](https://steemit.com/@bountyking5).
+- [steemit.moecki.online](https://steemit.moecki.online/) - By [@moecki](https://steemit.com/@moecki).
+- [STEEM ONE](https://steemone.com/) - Frontend with a feed, post editor, wallet, DAO proposal and witness pages, a witness node monitor, and games. By [@friends.witness](https://steemit.com/@friends.witness).
+
+## Wallets
+<!-- page: wallets -->
+
+*Web wallets, browser key managers, and key tools.*
+
+- [Steemit Wallet](https://steemitwallet.com) - Official web wallet, run by Steemit Inc. ([code](https://github.com/steemit/wallet), [DeepWiki](https://deepwiki.com/steemit/wallet))
+- [Steem Keychain](https://github.com/faisalamin9696/steem-keychain-extension) - Browser extension that stores your keys and signs transactions for Steem websites.
+- [WhaleVault](https://chromewebstore.google.com/detail/whalevault/hcoigoaekhfajcoingnngmfjdidhmdon) - Chrome extension that stores keys for several blockchains, including Steem.
+- [steem.vip](https://vip.steem.vip) - Web wallet. By [@maiyude](https://steemit.com/@maiyude). ([code](https://github.com/maiyude2018/steem-web-wallet))
+- [Steem Keys](https://steemyy.com/keys/) - Shows the owner, active, posting, and memo keys derived from an account's master password. By [@justyy](https://steemit.com/@justyy).
+
+## Accounts
+<!-- page: accounts -->
+
+*Create a Steem account or recover a compromised one.*
+
+### Sign up
+
+- [Steemit](https://signup.steemit.com/) - Official account sign-up, run by Steemit Inc.
+- [SteemYY](https://steemyy.com/reg.php) - Free account registration. By [@justyy](https://steemit.com/@justyy).
+- [Steemhunt](https://steemhunt.com/sign-up) - Free account registration. By [@steemhunt](https://steemit.com/@steemhunt).
+- [SteemWorld Account Creator](https://steemworld.org/account-creator) - Creates an account from a claimed account ticket (paid with RC) or for a 3 STEEM fee. By [@steemchiller](https://steemit.com/@steemchiller).
+- [Steem-id](https://steem-id.com/) - Account creation service from the [PUSS](https://puss.meme/) team.
+- [Join Steem](https://joinblocks.org/steem) - Account creation tools. By [@symbionts](https://steemit.com/@symbionts).
+- [steem-account-creation](https://github.com/FutureShockco/steem-account-creation) - Self-hosted service that creates accounts from claimed account tickets and delegates VESTS to them. By [@hightouch](https://steemit.com/@hightouch).
+
+### Account recovery
+
+- [Steemit Wallet](https://steemitwallet.com/recover_account_step_1) - Official account recovery.
+- [SteemWorld](https://steemworld.org/account-recovery) - Account recovery. By [@steemchiller](https://steemit.com/@steemchiller).
+
+## Block Explorers
+<!-- page: block_explorers -->
+
+*Browse blocks, transactions, and accounts.*
+
+- [Steem Block Explorer](https://steemblockexplorer.com/) - By [@penguinpablo](https://steemit.com/@penguinpablo).
+- [SteemDB](https://steemdb.io/) - Run by Steemit Inc.
+- [SteemWorld](https://steemworld.org/block/61000000) - By [@steemchiller](https://steemit.com/@steemchiller).
+- [SteemYY](https://steemyy.com/block.php) - By [@justyy](https://steemit.com/@justyy).
+- [Ecosynthesizer](https://ecosynthesizer.com/steem/blk/82824811) - By [@symbionts](https://steemit.com/@symbionts).
+- [SteemScan](https://steemscan.com/block/82974704) - By [@future.witness](https://steemit.com/@future.witness).
+- [SteemExplorer by jga](https://joticajulian.github.io/steemexplorer/#/explorer) - Open-source explorer built on steem-js. By [@jga](https://steemit.com/@jga). ([code](https://github.com/joticajulian/steemexplorer))
+- [Steem Explorer](https://steemexplorer.com/) - Real-time explorer. By [@steemfy](https://steemit.com/@steemfy).
+
+## Tools
+<!-- page: tools -->
+
+*Multi-purpose Steem sites and post search.*
+
+### All-in-one sites
+
+- [SteemWorld](https://steemworld.org) - Account dashboard with wallet, witness, DAO, and account tools. By [@steemchiller](https://steemit.com/@steemchiller).
+- [SteemYY](https://steemyy.com) - Tools and APIs for Steem. By [@justyy](https://steemit.com/@justyy).
+- [SteemBlocks](https://steemblocks.com/) - By [@dhaka.witness](https://steemit.com/@dhaka.witness).
+- [Steem Fans](https://steem.cool/) - By [@ety001](https://steemit.com/@ety001).
+- [SteemFy](https://steemfy.com/) - By [@steemfy](https://steemit.com/@steemfy).
+- [SteemHub](https://steemhub.tech/) - Apps, games, and a statistics dashboard. By [@kafio](https://steemit.com/@kafio). ([announcement](https://steemit.com/steem-dev/@kafio/tool-for-getting-stats-the-first-tool-under-steemhub))
+
+### Search
+
+- [Search Posts on Steemit](https://moecki.online/) - Search Steem posts. By [@moecki](https://steemit.com/@moecki).
+
+## Browser Extensions
+<!-- page: browser_extensions -->
+
+*Browser extensions for Steem.*
+
+Wallet extensions such as Steem Keychain are listed under [Wallets](#wallets).
+
+- [Steemit Blog Formatter](https://chromewebstore.google.com/detail/steemit-blog-formatter/mokepjeindhmgelkmdgimghehgodpemg) - Chrome extension that formats Steemit posts. By [@kafio](https://steemit.com/@kafio). ([announcement](https://steemit.com/steem-dev/@kafio/steemit-blog-formatter-format-your-posts-like-a-pro))
+- [Steemit Notification Saver](https://steemit.com/freewriters/@kafio/saving-important-notifications-with-a-chrome-extension-steemit-notification-saver) - Chrome extension that saves Steemit notifications. By [@kafio](https://steemit.com/@kafio).
+
+## dApps
+<!-- page: dapps -->
+
+*Apps built on Steem.*
+
+### Games
+
+- [Steem Retro Games](https://steem-retrogames.com/) - By [@time.foundation](https://steemit.com/@time.foundation) and [@italygame](https://steemit.com/@italygame).
+- [Steem Memory Game](https://memory-game.steemhub.tech/) - Memory game that pays STEEM rewards. By [@kafio](https://steemit.com/@kafio).
+- [Steem Snake](https://steemone.com/games/) - Snake game on STEEM ONE with solo and squad matches. The top 10 players of each season share a STEEM prize pool. By [@friends.witness](https://steemit.com/@friends.witness).
+
+### Directories
+
+- [STEEM dapps and services list](https://steemit.vercel.app/svcs) - Directory of Steem apps and services. By [@joviansummer](https://steemit.com/@joviansummer).
+
+## Bots
+<!-- page: bots -->
+
+*Bots that act on Steem posts and comments.*
+
+### Comment bots
+
+Write the command in a comment, and a bot run by [@justyy](https://steemit.com/@justyy) replies:
+
+- `!ask PROMPT` - Answers the prompt with [ChatGPT](https://helloacm.com/integrating-chatgpt-prompt-ai-to-steem-blockchain/) or [Grok](https://helloacm.com/chatgpt-writes-a-python-script-to-interact-with-grok-llm-from-x-ai-free-25-credit/).
+- `!thumbup` - Posts a random Giphy image.
+- `!info` - Posts current STEEM information.
+- `!price` - Posts VESTS and SBD conversion rates and the internal market ticker ([example](https://steemit.com/blog/@justyy/syk6df#@witnesstools/20250628t090101387z)).
+
+### Known bots
+
+- [@punicwax](https://steemit.com/@punicwax/comments) - Comments on posts that reach the hot section.
+
+## Steem Power
+<!-- page: steem_power -->
+
+*Delegate or rent Steem Power (SP).*
+
+### Delegate Steem Power
+
+- [SteemYY Delegate Form](https://steemyy.com/sp-delegate-form/) - Delegate SP to any account. By [@justyy](https://steemit.com/@justyy).
+- [Steemit Wallet](https://steemitwallet.com) - Delegate from the Steem Power menu of your own wallet.
+- [UPVU](https://upvu.org/) - Delegate SP to [@upvu](https://steemit.com/@upvu) to get upvotes on your posts plus STEEM or UPVU token payouts.
+- [Steem Burn Pool](https://burn.steemblocks.com/) - Delegation pool that burns STEEM, with live burn statistics. Part of [SteemBlocks](https://steemblocks.com/).
+
+### Rent Steem Power
+
+- [SteemYY SP Rental](https://steemyy.com/rent-sp.php) - Rent (lease) SP backed by [@justyy](https://steemit.com/@justyy).
+
+## Exchanges
+<!-- page: exchanges -->
+
+*Where to trade STEEM and SBD.*
+
+When you deposit to an exchange, include the memo it gives you, or the deposit can be lost.
+
+- [Steem internal market](https://steemitwallet.com/market) - On-chain STEEM/SBD market with no trading fees.
+
+### STEEM
+
+- [Binance](https://steemyy.com/out/binance) - STEEM/USDT spot.
+- [HTX](https://steemyy.com/out/htx) - STEEM/USDT spot.
+- [MEXC](https://www.mexc.com/exchange/STEEM_USDT) - STEEM/USDT spot.
+- [Poloniex](https://steemyy.com/out/poloniex) - STEEM/USDT spot.
+
+### SBD
+
+- [HTX](https://steemyy.com/out/htx) - SBD/USDT spot.
+
+Trading pairs were checked against each exchange's public API on 2026-12-11.
+
+## DeFi
+<!-- page: defi -->
+
+*Swaps and bridges for STEEM and SBD, and tokens from the Steem community.*
+
+- [SteemDEX](https://steemdex.com/) - Swap STEEM and SBD. By [@steemfy](https://steemit.com/@steemfy).
+
+### Swap tools
+
+Swap STEEM or SBD to other coins with SteemYY, by [@justyy](https://steemit.com/@justyy):
+
+- [Tron (TRX/USDT/USDD) to STEEM](https://steemyy.com/tron2steem.php)
+- [STEEM/SBD to SUI](https://steemyy.com/steem2sui.php)
+- [STEEM/SBD to TRX](https://steemyy.com/steem2trx.php)
+- [STEEM/SBD to USDT](https://steemyy.com/steem2usdt.php)
+- [STEEM/SBD to BTS](https://steemyy.com/steem2bts.php)
+- [STEEM/SBD to ETH](https://steemyy.com/steem2eth.php)
+- [STEEM/SBD to SOL](https://steemyy.com/steem2sol.php)
+
+### SteemVM
+
+SteemVM is an EVM-compatible chain for Steem. STEEM and SBD sent to the [@svm.bank](https://steemitwallet.com/@svm.bank) gateway are bridged to SteemVM, where they work with MetaMask and Solidity contracts. By [@blaze.apps](https://steemit.com/@blaze.apps). ([code](https://github.com/blazeapps007/SteemVirtualMachine-EVM))
+
+- [SteemVM Docs](https://docs.svmapp.com/) - Docs for the SteemVM EVM chain: building dApps, running a node or validator, the bridge, the name service, and the APIs.
+- [SvmApp](https://www.svmapp.com/) - Web app for SteemVM: wallet, bridge, staking, validators, governance, and live STEEM and SBD reserves.
+
+### PUSS Meme
+
+[PUSS](https://puss.meme) is a meme token on the Tron blockchain from the Steemit community.
+
+- [Whitepaper](https://puss.meme/whitepaper.pdf)
+- [Token on SunPump](https://sunpump.meme/token/TX5eXdf8458bZ77fk8xdvUgiQmC3L93iv7)
+
+## Steem DAO
+<!-- page: steem_dao -->
+
+*Steem's on-chain treasury, which funds proposals that stakeholders vote for.*
+
+- [Steem DAO documentation](https://developers.steem.io/services/steem-dao.html) - How the on-chain treasury funds proposals.
+- [Steemit Wallet](https://steemitwallet.com/proposals) - Official proposal list and voting page.
+- [SteemWorld](https://steemworld.org/proposals) - By [@steemchiller](https://steemit.com/@steemchiller).
+- [Ecosynthesizer](https://ecosynthesizer.com/steem/proposals) - By [@symbionts](https://steemit.com/@symbionts).
+- [SteemExplorer by jga](https://joticajulian.github.io/steemexplorer/#/proposals) - By [@jga](https://steemit.com/@jga).
+- [Steem Explorer](https://steemexplorer.com/proposals) - By [@steemfy](https://steemit.com/@steemfy).
+
+## Witnesses
+<!-- page: witnesses -->
+
+*Vote for witnesses, compare them, or run a witness node.*
+
+Witnesses produce Steem blocks. Each account can vote for up to 30 witnesses, weighted by its Steem Power.
+
+### Vote or proxy a witness
+
+- [SteemYY Witness Voting Tool](https://steemyy.com/witness-voting/) - Vote for witnesses or set a voting proxy. By [@justyy](https://steemit.com/@justyy).
+- [Steemit Wallet](https://steemitwallet.com/witnesses) - Official witness list and voting page, run by Steemit Inc.
+
+### Witness rankings
+
+- [SteemWorld](https://steemworld.org/witnesses) - By [@steemchiller](https://steemit.com/@steemchiller).
+- [SteemYY](https://steemyy.com/witness-ranking/) - By [@justyy](https://steemit.com/@justyy).
+- [Ecosynthesizer](https://ecosynthesizer.com/steem/witnesses) - By [@symbionts](https://steemit.com/@symbionts).
+- [SteemScan](https://steemscan.com/witnesses) - By [@future.witness](https://steemit.com/@future.witness).
+- [SteemBlocks](https://steemblocks.com/witness-list) - By [@dhaka.witness](https://steemit.com/@dhaka.witness).
+- [SteemExplorer by jga](https://joticajulian.github.io/steemexplorer/#/witnesses) - By [@jga](https://steemit.com/@jga).
+- [Steem Explorer](https://steemexplorer.com/witnesses) - By [@steemfy](https://steemit.com/@steemfy).
+
+### Run a witness node
+
+- [How to Deploy a Steem Witness Node by Docker](https://steemit.com/witness/@ety001/how-to-deploy-a-steem-witness-node-by-docker) - Tutorial. By [@ety001](https://steemit.com/@ety001).
+- [simple-steem-docker](https://github.com/DoctorLai/simple-steem-docker/) - Helper scripts for running a Steem node in Docker. By [@justyy](https://steemit.com/@justyy).
+- [pricefeed](https://github.com/DoctorLai/pricefeed) - Publishes the witness price feed. By [@justyy](https://steemit.com/@justyy).
+- [SteemWitnessAutoSwitch](https://github.com/DoctorLai/SteemWitnessAutoSwitch) - Switches the witness signing key to a backup node after a set number of missed blocks, and sends email or SMS alerts. By [@justyy](https://steemit.com/@justyy).
+- [Witness Schedule](https://steemworld.org/witness-schedule) - Upcoming block production schedule. By [@steemchiller](https://steemit.com/@steemchiller).
+- [Witness Monitor Map](https://joticajulian.github.io/steemexplorer/#/map) - By [@jga](https://steemit.com/@jga).
+
+## RPC and Seed Nodes
+<!-- page: rpc_nodes -->
+
+*Public API (RPC) nodes for apps, and P2P seed nodes for steemd.*
+
+steem-js and steem-python both default to `https://api.steemit.com`, the RPC node run by Steemit Inc.
+
+### RPC nodes by @justyy
+
+Run by [@justyy](https://steemit.com/@justyy). The load balancers and the Cloudflare Snippet forward each request to a healthy RPC node.
+
+- `https://api.justyy.com` - RPC node.
+- `https://api2.justyy.com` - RPC node.
+- `https://api3.justyy.com` - RPC node.
+- `https://api.steemyy.com` - Load balancer in London, running [Steem Load Balancer](https://github.com/DoctorLai/steem-load-balancer).
+- `https://api2.steemyy.com` - Cloudflare Snippet, running [steem-proxy-cloudflare](https://github.com/DoctorLai/steem-proxy-cloudflare).
+- `https://steem.justyy.com` - Load balancer in New York, running [Steem Load Balancer](https://github.com/DoctorLai/steem-load-balancer).
+
+### Node lists and tools
+
+- [List of RPC nodes](https://github.com/DoctorLai/simple-steem-docker/blob/main/steem-rpc-nodes.txt) - Public RPC endpoints, plus a separate list of broken ones. By [@justyy](https://steemit.com/@justyy).
+- [List of seed nodes](https://github.com/DoctorLai/simple-steem-docker/blob/main/steem-seed-nodes.txt) - `p2p-seed-node` lines for steemd's `config.ini`. By [@justyy](https://steemit.com/@justyy).
+- [Steem API Node Status](https://steemyy.com/node-status.php) - Status of public RPC nodes. By [@justyy](https://steemit.com/@justyy).
+- [Seed/RPC Nodes Testing](https://ecosynthesizer.com/steem/nodes) - By [@symbionts](https://steemit.com/@symbionts).
+- [Steem Seed Nodes Check](https://steemworld.org/seed-nodes-check) - By [@steemchiller](https://steemit.com/@steemchiller).
+- [Steem API Monitor](https://api.steemapps.com/index.html) - By [@greece-lover](https://steemit.com/@greece-lover).
+- [Steem Load Balancer](https://steemit.com/hive-102132/@justyy/open-sourcing-steem-load-balancer-and-introduce-steem-justyy-com) - Load-balancing proxy for RPC nodes that you can run yourself. By [@justyy](https://steemit.com/@justyy). ([code](https://github.com/DoctorLai/steem-load-balancer))
+
+## Infrastructure
+<!-- page: infrastructure -->
+
+*Services that index, back up, and serve Steem data.*
+
+- [Hivemind](https://github.com/steemit/hivemind) - Syncs chain state into a SQL database and serves social APIs such as feeds, follows, and communities. ([DeepWiki](https://deepwiki.com/steemit/hivemind))
+- [Steem Data Server](https://files.steem.fans/) - Backup files, with restore steps, for witness, full, and account-history nodes and the hivemind database. By [@ety001](https://steemit.com/@ety001).
+- [SDS API Reference](https://sds1.steemworld.org/) - Steem data API. By [@steemchiller](https://steemit.com/@steemchiller).
+
+## SDKs
+<!-- page: sdks -->
+
+*Client libraries for Steem.*
+
+### JavaScript
+
+- [steem-js](https://github.com/steemit/steem-js) - Official JavaScript library ([npm](https://www.npmjs.com/package/@steemit/steem-js)). Try snippets in the browser with the [SteemJs editor](https://steemyy.com/steemjs/).
+
+### Python
+
+- [steem-python](https://github.com/steemit/steem-python) - Official Python library. Last updated in 2019.
+- [steemhd](https://github.com/maiyude2018/steemhd) - Generates mnemonics, seeds, keys, and addresses for several cryptocurrencies. By [@maiyude](https://steemit.com/@maiyude).
+
+### Java
+
+- [SteemJ](https://github.com/marvin-we/steem-java-api-wrapper) - Java API wrapper. Last updated in 2022. By [@dez1337](https://steemit.com/@dez1337).
+
+### VBScript
+
+- [SteemVBS](https://doctorlai.github.io/steemvbs/) - Steem library for Windows Script Host. Reads accounts, wallets, posts, blocks, and witnesses, and signs and broadcasts votes and comments. By [@justyy](https://steemit.com/@justyy). ([code](https://github.com/doctorlai/steemvbs))
+
+## Source Code
+<!-- page: source_code -->
+
+*Source code of steemd, the Steem node, and prebuilt Docker images.*
+
+- [steemit/steem](https://github.com/steemit/steem) - Source code of steemd. Most core development happens here.
+- [Steem DeepWiki](https://deepwiki.com/steemit/steem) - AI-generated documentation for the steemit/steem repository.
+
+### Prebuilt steemd images
+
+- [justyy/steem](https://hub.docker.com/r/justyy/steem/tags) - Prebuilt steemd Docker images, tagged `ubuntu24.04`, `ubuntu22.04`, `ubuntu20.04`, `debian13`, and `azurelinux3`. By [@justyy](https://steemit.com/@justyy).
 
 ```bash
 docker pull justyy/steem:ubuntu24.04
 ```
 
-## Frontends
+## Community
+<!-- page: community -->
 
-### Generic
+*Official accounts and community chat.*
 
-- [Steemit](https://steemit.com) - This is the official frontend that is run by Steemit Inc. ([code](https://github.com/steemit/condenser))
-- [Steemit Dev](https://steemitdev.com) - This is the testing/development/alpha frontend that is run by Steemit Inc.
-- [Upvu](http://upvu.org/)
-- [SteemPro](https://steempro.com) - By [@faisalamin](https://steemit.com/@faisalamin)
-- [SteemCN](https://steemcn.blog/) - By [@ericet](https://steemit.com/@ericet)
-- [Boylikegirl](https://boylikegirl.club/community) - By [@boylikegirl](https://steemit.com/@boylikegirl)
-- [WhereIn](http://www.wherein.io/) - By [@iguazi123](https://steemit.com/@iguazi123)
-- [SteemX.org](https://steemx.org/) - By [@bountyking5](https://steemit.com/@bountyking5)
-- [steemit.moecki.online](https://steemit.moecki.online/) by @moecki
-
-## Block Explorers
-- [Steem Block Explorer](https://steemblockexplorer.com/) - by [@penguinpablo](https://steemit.com/@penguinpablo)
-- [SteemDB](http://steemdb.io/) - This is owned by [Steemit Inc](https://steem.com).
-- [SteemWorld](https://steemworld.org/block/61000000) - This is owned by [@steemchiller](https://steemit.com/@steemchiller)
-- [SteemYY](https://steemyy.com/block.php) - This is owned by [@justyy](https://steemit.com/@justyy)
-- [Ecosynthesizer](https://ecosynthesizer.com/steem/blk/82824811) - This is owned by [@symbionts](https://steemit.com/@symbionts)
-- [SteemScan](https://steemscan.com/block/82974704) - This is owned by [@future.witness](https://steemit.com/@future.witness)
-- [Steem Explorer](https://joticajulian.github.io/steemexplorer/#/explorer) - This is open sourced and owned by [@jga](https://steemit.com/utopian-io/@jga/steem-explorer-based-on-steem-js-1539631316061)
-- [Steem Explorer](https://steemexplorer.com/) - by [@steemfy](https://steemit.com/@steemfy)
-
-## Common Operations for Steemians
-### Delegate Steem Power
-You can delegate Steem Power to a steem account using:
-- [SteemYY Delegate Form](https://steemyy.com/sp-delegate-form/)
-- [SteemIt Wallet](https://steemitwallet.com/@justyy)
-
-### Vote or Proxy a Witness
-You can vote or proxy a Steem Witness:
-- [SteemYY Witness Voting Tool](https://steemyy.com/witness-voting/)
-- [Steemit](https://steemit.com/~witnesses)
-
-## Documentation
-- [Steem Developer Portal](https://developers.steem.io)
-
-## Communication channels
-- [Discord](https://discord.gg/zegqKxMkez) - Steem Discord Group.
-- [Twitter](https://twitter.com/steemit) - @steemit on Twitter.
-
-## Introduction
-
-*Documents & videos about Steem*
-
-- [Developer Portal](https://developers.steem.io/) - The developer portal of Steem.
-- [Steem Glossary](https://developers.steem.io/glossary/#glossary-chain-basics) - Understanding the common terms used by the Steem blockchain.
-- [Steem Documentation](https://steemit.github.io/docs/) - The "Official" Documentation for the Steem Blockchain
-
-## Infrastructure
-
-*The Steem blockchain infrastructure*
-
-- [Steem](https://steem.io) - Fast, scalable, powerful blockchain for Web3.0, ([code](https://github.com/steemit/steem)).
-- [hivemind](https://github.com/steemit/hivemind) - Developer-friendly microservice powering social networks on the Steem blockchain. [Deep Wiki](https://deepwiki.com/steemit/hivemind)
-- [Steem Backup Data Server](https://files.steem.fans/) - by [@ety001](https://steemit.com/@ety001)
-- RPC/Seed Nodes:
-  - [List of Seed Nodes](https://github.com/DoctorLai/simple-steem-docker/blob/main/steem-seed-nodes.txt)
-  - [List of RPC Nodes](https://github.com/DoctorLai/simple-steem-docker/blob/main/steem-rpc-nodes.txt)
-  - [Seed/RPC Nodes Testing](https://ecosynthesizer.com/steem/nodes) by [@symbionts](https://steemit.com/@symbionts)
-  - [Steem Seed Nodes Check](https://steemworld.org/seed-nodes-check) by [@steemchiller](https://steemit.com/@steemchiller)
-  - [Steem API Node Status](https://steemyy.com/node-status.php) by [@justyy](https://steemit.com/@justyy)
-  - [Load Balancer Node](https://steemit.com/hive-102132/@justyy/open-sourcing-steem-load-balancer-and-introduce-steem-justyy-com) by [@justyy](https://steemit.com/@justyy)
-- [steemapps.com — Steem API Monitor](https://api.steemapps.com/index.html) by [@greece-lover](https://steemit.com/@greece-lover)
-
-## SDKs
-
-*SDKs for common languages*
-
-- JavaScript
-  - [Steem-js](https://www.npmjs.com/package/@steemit/steem-js) - Official JavaScript library for Steem blockchain. You can test the library using [here](https://steemyy.com/steemjs/)
-- Python
-  - [Steem-python](https://github.com/steemit/steem-python) - Official Python library for Steem blockchain.
-  - [Steemhd](https://github.com/maiyude2018/steemhd) - This package allows generating mnemonics, seeds, private/public keys and addresses for different types of cryptocurrencies. By [@maiyude](https://steemit.com/@maiyude)
-- Java
-  - [SteemJ](https://github.com/marvin-we/steem-java-api-wrapper) - Java Wrapper by [@dez1337](https://steemit.com/@dez1337), however the project seems not maintained any more.
-
-## Tools / Utilities
-
-*Useful tools/utilities when building with Steem*
-
-- All in One (sites that have many features)
-    - [SteemWorld](https://steemworld.org) - by [@steemchiller](https://steemit.com/@steemchiller)
-    - [SteemYY](https://steemyy.com) - by [@justyy](https://steemit.com/@justyy)
-    - [SteemCryptic](https://www.steemcryptic.me/) by [@starlord28](https://steemit.com/@starlord28)
-    - [SteemBlocks](https://steemblocks.com/) by [@dhaka.witness](https://steemit.com/@dhaka.witness)
-    - [Steem Fans](https://steem.cool/) by [@ety001](https://steemit.com/@ety001)
-    - [SteemFy](https://steemfy.com/) by [@steemfy](https://steemit.com/@steemfy)
-    - [SteemBlocks.com](https://steemblocks.com/) - By [@dhaka.witness](https://steemit.com/@dhaka.witness)
-- Account Recovery
-  - [SteemIt](https://steemitwallet.com/recover_account_step_1)
-  - [SteemWorld](https://steemworld.org/account-recovery) - by [@steemchiller](https://steemit.com/@steemchiller)
-- Authentication / Wallet
-  - [Steem Keychain](https://github.com/faisalamin9696/steem-keychain-extension) - A wallet browser extension for the Steem blockchain and cryptocurrency.
-  - [Whale Vault](https://chromewebstore.google.com/detail/whalevault/hcoigoaekhfajcoingnngmfjdidhmdon) - This chrome extension supports multiple chains including STEEM.
-  - [Steem Keys](https://steemyy.com/keys/) - View the Steem Active/Posting/Owner Keys by [@justyy](https://steemit.com/@justyy)
-  - [Steemit Wallet](https://steemitwallet.com) - Official Steemit Wallet, ([code](https://github.com/steemit/wallet)) - [DeepWiki](https://deepwiki.com/steemit/wallet).
-  - [steem.vip](https://vip.steem.vip) - Steem wallet by [@maiyude](https://steemit.com/@maiyude). ([code](https://github.com/maiyude2018/steem-web-wallet))
-- Data Service / API
-  - [SDS API Reference](https://sds1.steemworld.org/) - by [@steemchiller](https://steemit.com/@steemchiller)
-- Witness
-  - [Tutorial: How to Deploy a Steem Witness Node By Docker](https://steemit.com/witness/@ety001/how-to-deploy-a-steem-witness-node-by-docker) by [@ety001](https://steemit.com/@ety001)
-  - [Witness Schedule](https://steemworld.org/witness-schedule) - Witness Block Producing Scheduler by [@steemchiller](https://steemit.com/@steemchiller).
-  - [Witness Price Feed Publish](https://github.com/DoctorLai/pricefeed) - by [@justyy](https://steemit.com/@justyy)
-  - [Simple Steem Docker Utility](https://github.com/DoctorLai/simple-steem-docker/) - by [@justyy](https://steemit.com/@justyy)
-  - [Auto Switch Steem Witness Node](https://github.com/DoctorLai/SteemWitnessAutoSwitch) - by [@justyy](https://steemit.com/@justyy)
-  - [Witness Monitor Map](https://joticajulian.github.io/steemexplorer/#/map) - This is open sourced and owned by [@jga](https://steemit.com/utopian-io/@jga/steem-explorer-based-on-steem-js-1539631316061)
-  - Ranking Table
-    - [Witness List](https://steemitwallet.com/~witnesses) - Steem Inc.
-    - [Witness List](https://ecosynthesizer.com/steem/witnesses) - Witness List by [@symbionts](https://steemit.com/@symbionts).
-    - [Witness List](https://steemyy.com/witness-ranking/) - Witness List by [@justyy](https://steemit.com/@justyy).
-    - [Witness List](https://steemscan.com/witnesses) - Witness List by [@future.witness](https://steemit.com/@future.witness).
-    - [Witness List](https://steemworld.org/witnesses) - Witness List by [@steemchiller](https://steemit.com/@steemchiller).
-    - [Witnesses @ Ecosynthesizer](https://ecosynthesizer.com/steem/witnesses) by [@symbionts](https://steemit.com/@symbionts)
-    - [Witnesses @ Steem Explorer](https://joticajulian.github.io/steemexplorer/#/witnesses) - This is open sourced and owned by [@jga](https://steemit.com/utopian-io/@jga/steem-explorer-based-on-steem-js-1539631316061)
-    - [Witnesses @ SteemFy](https://steemexplorer.com/witnesses) - by [@steemfy](https://steemit.com/@steemfy)
-    - [Steem Witnesses @Dhaka.witnesses](https://steemblocks.com/witness-list)
-- Account Registrations
-  - [List of Account Signup Tools](https://signup.steemcn.xyz/) - by [@ericet](https://steemit.com/@ericet). This lists a few available account signup tools.
-  - [SteemIt](https://signup.steemit.com/) Official Account Sign Up by Steemit.
-  - [SteemYY](https://steemyy.com/reg.php) Free Account Registration by [@justyy](https://steemit.com/@justyy)
-  - [SteemHunt](https://steemhunt.com/sign-up) Free Account Registration by [@steemhunt](https://steemit.com/@steemhunt)
-  - [Steem Account Creator](https://steemworld.org/account-creator) - Requires RC or 3 STEEM, by [@steemchiller](https://steemit.com/@steemchiller)
-  - [A Pussfi Project Steem-id](https://steem-id.com/) by [Puss Meme Team](https://puss.meme/)
-  - [Account Creation Tools by @symbionts](https://joinblocks.org/steem) by [@symbionts](https://steemit.com/@symbionts)
-  - [A service for creating Steem accounts with automatic VESTS delegation (accounts must be claimed before)](https://github.com/FutureShockco/steem-account-creation) by [@hightouch](https://steemit.com/@hightouch)
-- Search
-  - [Search Posts on Steemit](https://moecki.online/) - By [@moecki](https://steemit.com/@moecki)
-  - [SteemHub](https://steemhub.tech/): A tool focused on statistics visualization. It helps users track and analyze performance through interactive charts and graphs. More info: [Steemit Post](https://steemit.com/steem-dev/@kafio/tool-for-getting-stats-the-first-tool-under-steemhub)
-
-## dApps
-
-*Some cool dApps built with Steem*
-
-- Videos
-  - [dTube](https://d.tube/)
-
-- Social
-  - [Onlyfun](https://app.onlyfun.city/) - Social Platform, Nft and Finance.
-  - [SteemChat](https://steemchat.org) - Steem Chat (IM) by [@stmpak.wit](https://steemit.com/@stmpak.wit) witness.
-
-- GameFi
-  - [Steem Retro Games](https://steem-retrogames.com/) by [@time.foundation](https://steemit.com/@time.foundation) and [@italygame](https://steemit.com/@italygame).
-  - [Steem Memory Game](https://memory-game.steemhub.tech/) by [@kafio](https://steemit.com/kafio)
-
-## Chrome Extensions
-- [Steem Keychain](https://github.com/faisalamin9696/steem-keychain-extension) - A wallet browser extension for the Steem blockchain and cryptocurrency.
-- [Whale Vault](https://chromewebstore.google.com/detail/whalevault/hcoigoaekhfajcoingnngmfjdidhmdon) - This chrome extension supports multiple chains including STEEM.
-- [Steemit Blog Formatter](https://chromewebstore.google.com/detail/steemit-blog-formatter/mokepjeindhmgelkmdgimghehgodpemg): This Chrome extension helps you format your Steemit posts like a pro, making your content cleaner and more professional. More info: [Steemit Post](https://steemit.com/steem-dev/@kafio/steemit-blog-formatter-format-your-posts-like-a-pro)
-- [Steemit Notification Saver](https://steemit.com/freewriters/@kafio/saving-important-notifications-with-a-chrome-extension-steemit-notification-saver): A Chrome extension for saving important Steemit notifications, so you never miss anything crucial.
-
-## DeFi
-- You can swap STEEM to SBD or vice versa in [STEEM internal market (zero fees)](https://steemitwallet.com/market).
-- [SteemDEX](https://steemdex.com/) by [@steemfy](https://steemit.com/@steemfy)
-- [Burn](https://burn.steemblocks.com/)
-
-### Puss Meme
-[$PUSS](https://puss.meme) Is The First MemeCoin Of Steemit Platform On Tron Blockchain. In our digital world, fun, trust, security, and efficiency are vital. 
-- [Whitepaper](https://puss.meme/whitepaper.pdf)
-- [Token](https://sunpump.meme/token/TX5eXdf8458bZ77fk8xdvUgiQmC3L93iv7)
-
-### Exchanges that support STEEM
-*Make sure you put the memo when sending funds to the exchanges*
-
-- [HTX](https://steemyy.com/out/htx): Spot: STEEM/USDT
-- [Poloniex](https://steemyy.com/out/poloniex): Spot: STEEM/USDT, STEEM/BTC, STEEM/TRX
-- [MEXC](https://steemyy.com/out/mexc): Spot: STEEM/USDT
-- [Binance](https://steemyy.com/out/binance): Spot: STEEM/BTC, STEEM/USDT, STEEM/ETH, STEEM/USDC
-- [Probit](https://steemyy.com/out/probit): Spot: STEEM/USDT, STEEM/BTC
-
-### Exchanges that support SBD
-- [HTX](https://steemyy.com/out/htx)
-
-### Rent Steem Power
-You can rent/lease Steem Power:
-
-- [steemyy](https://steemyy.com/rent-sp.php)
-
-### Swap Tools
-*Swap STEEM or SBD to other coins/tokens.*
-
-- [Tron(TRX/USDT/USDD) to STEEM](https://steemyy.com/tron2steem.php)
-- [Steem/SBD to SUI](https://steemyy.com/steem2sui.php)
-- [Steem/SBD to TRX](https://steemyy.com/steem2trx.php)
-- [Steem/SBD to USDT](https://steemyy.com/steem2usdt.php)
-- [Steem/SBD to BTS](https://steemyy.com/steem2bts.php)
-- [Steem/SBD to ETH](https://steemyy.com/steem2eth.php)
-- [Steem/SBD to SOL](https://steemyy.com/steem2sol.php)
-
-## Services
-*Online tools and APIs to simplify development.*
-
-Here is the [STEEM dapps and services list](https://steemit.vercel.app/svcs) by [@joviansummer](https://steemit.com/@joviansummer)
-
-### Steem DAO
-*Steem DAO is dedicated to improve the Steem platform*
-
-- [Decentralized Steem Fund](https://developers.steem.io/services/#services-dhf) - Propose and vote for projects that improves Steem and promote its growth. [See current proposals](https://steemitwallet.com/proposals)
-- [DAO SteemWorld](https://steemworld.org/proposals)
-- [DAO Proposals](https://ecosynthesizer.com/steem/proposals) by [@symbionts](https://steemit.com/@symbionts)
-- [DAO Proposals](https://joticajulian.github.io/steemexplorer/#/proposals) - This is open sourced and owned by [@jga](https://steemit.com/utopian-io/@jga/steem-explorer-based-on-steem-js-1539631316061)
-- [DAO Proposals](https://steemexplorer.com/proposals) - by [@steemfy](https://steemit.com/@steemfy)
-
-### Tokens
-- [Peanut Community](https://app.nutbox.io/#/sub-community/home/?id=0xc54C1F0E7A75Fb405038891E316c973D26Bf0125) by [@iguazi123](https://steemit.com/@iguazi123)
-- [Wormhole3: A Staking DAO based on the PoS (including DPoS, NPoS, etc.) blockchain](https://alpha.wormhole3.io/community-detail/cab1b9a9ee34) by [@iguazi123](https://steemit.com/@iguazi123)
-
-### Steem Bots
-
-#### Comment Bots
-You can invoke bots when posting comments:
-- *!ask PROMPT*: [invokes ChatGPT](https://helloacm.com/integrating-chatgpt-prompt-ai-to-steem-blockchain/) or [Grok](https://helloacm.com/chatgpt-writes-a-python-script-to-interact-with-grok-llm-from-x-ai-free-25-credit/), by [@justyy](https://steemit.com/@justyy)
-- *!thumbup*: summons a Random Giphy, by [@justyy](https://steemit.com/@justyy)
-- *!info*: displays current STEEM information, by [@justyy](https://steemit.com/@justyy)
-- *!price*: displays something like [this](https://steemit.com/blog/@justyy/syk6df#@witnesstools/20250628t090101387z).
-
-#### Known Bots
-- [@punicwax](https://steemit.com/@punicwax/comments)
-
-## Social Network
-- [Facebook](https://www.facebook.com/steemnetwork)
-- [X: steemit](https://x.com/steemit)
-- [X: SteemNetwork](https://x.com/SteemNetwork)
-- [Coinmarketcap: Steem](https://coinmarketcap.com/community/profile/Steem/)
-
-## Contribute
-
-Contributions welcome! Read the [contribution guidelines](CONTRIBUTING.md) first.
+- [Discord: SteemGlobal](https://discord.gg/zegqKxMkez) - Steem community chat.
+- [X: @steemit](https://x.com/steemit)
+- [X: @SteemNetwork](https://x.com/SteemNetwork)
+- [Facebook: Steem Network](https://www.facebook.com/steemnetwork)
+- [CoinMarketCap: Steem](https://coinmarketcap.com/community/profile/Steem/)

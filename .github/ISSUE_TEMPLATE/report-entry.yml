@@ -1,0 +1,28 @@
+name: Report a broken or wrong entry
+description: A link that is dead or hijacked, a wrong description, or a duplicate.
+title: "Fix: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: The entry's name or link.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem
+      options:
+        - The link is dead.
+        - The site now shows unrelated or harmful content.
+        - The description is wrong or out of date.
+        - It is listed more than once.
+        - Something else.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw, and the correct link or description if you know it.

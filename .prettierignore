@@ -1,0 +1,7 @@
+node_modules/
+_site/
+coverage/
+package-lock.json
+# README.md is often edited in the GitHub web editor, so its formatting is not
+# enforced. `npm run check:readme` validates its structure instead.
+README.md

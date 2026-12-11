@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/doctorlai/awesome-steem/blob/main/SECURITY.md
+    about: Do not open a public issue for a vulnerability. SECURITY.md describes how to report it.
+  - name: Ask about Steem
+    url: https://discord.gg/zegqKxMkez
+    about: Questions about Steem itself go to the Steem community on Discord.

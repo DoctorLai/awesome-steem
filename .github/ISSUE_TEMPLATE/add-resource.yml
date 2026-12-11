@@ -1,0 +1,44 @@
+name: Suggest a resource
+description: Propose a Steem site, tool, library, or service for the list.
+title: "Add: "
+body:
+  - type: markdown
+    attributes:
+      value: You can also add the entry yourself by editing README.md and opening a pull request. See CONTRIBUTING.md for the entry format.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: SteemWorld
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      placeholder: https://steemworld.org
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: The README.md section it belongs in, for example Wallets or RPC and Seed Nodes.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One sentence on what it does. Include the author's Steem account if you know it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The link works and the resource is maintained.
+          required: true
+        - label: It is not already listed in README.md.
+          required: true

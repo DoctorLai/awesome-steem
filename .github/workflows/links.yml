@@ -1,0 +1,32 @@
+# Checks every link in README.md once a week. Broken links are listed in the
+# run summary, and the run fails so the maintainers get a notification.
+# This does not catch expired domains that now serve unrelated content.
+name: Links
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check links in README.md
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # 403 and 429 come from bot protection and rate limits on live sites.
+          args: >-
+            --no-progress
+            --max-retries 2
+            --timeout 30
+            --accept 200..=299,403,429
+            README.md
+          fail: true
