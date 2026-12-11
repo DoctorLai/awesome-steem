@@ -1,6 +1,7 @@
 # Awesome Steem
 
 [![Pages](https://github.com/doctorlai/awesome-steem/actions/workflows/pages.yml/badge.svg)](https://github.com/doctorlai/awesome-steem/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/github/license/doctorlai/awesome-steem)](LICENSE)
 
 <p align="center">
   <img src="https://steemyy.com/images/steem-crypto.png" alt="Steem logo" width="160">

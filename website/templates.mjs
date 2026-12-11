@@ -112,12 +112,13 @@ ${indexing}  <meta property="og:type" content="website">
 ${body}  <footer class="site-footer">
     <p>
       Generated from <a href="${github}/blob/${branch}/README.md">README.md</a>
-${commitLink}      &middot; Public domain (<a href="${github}/blob/${branch}/LICENSE">Unlicense</a>)
+${commitLink}      &middot; <a href="${github}/blob/${branch}/LICENSE">MIT License</a>
     </p>
     <p>
       <a href="${github}/edit/${branch}/README.md">Edit README.md</a>
       &middot; <a href="${github}/issues/new?template=add-resource.yml">Suggest a resource</a>
       &middot; <a href="${github}/blob/${branch}/CONTRIBUTING.md">Contribution guidelines</a>
+      &middot; <a href="${github}/blob/${branch}/PRIVACY.md">Privacy</a>
     </p>
   </footer>
 </body>
