@@ -2,23 +2,33 @@
   "name": "awesome-steem",
   "private": true,
   "description": "A curated list of Steem resources, published as a website built from README.md",
-  "license": "Unlicense",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/doctorlai/awesome-steem.git"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
     "build": "node website/build.mjs",
     "check:readme": "node website/build.mjs --check",
-    "check": "npm test && npm run check:readme && npm run build",
+    "check": "npm run format:check && npm run lint && npm run coverage && npm run check:readme && npm run build",
     "toc": "node website/build.mjs --write-toc",
     "start": "node website/serve.mjs"
   },
   "devDependencies": {
-    "markdown-it": "15.0.3"
+    "@eslint/js": "10.0.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "markdown-it": "15.0.3",
+    "prettier": "3.10.2",
+    "vitest": "5.1.2"
   }
 }

@@ -1,16 +1,14 @@
-// Tests for website/build.mjs. Run with: npm test
+// Tests for the website/build.mjs library functions.
 import assert from "node:assert/strict";
 import {
   existsSync,
   mkdirSync,
-  mkdtempSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { after, before, describe, test } from "node:test";
+import { join, sep } from "node:path";
+import { afterAll, beforeAll, describe, test } from "vitest";
 
 import {
   BuildError,
@@ -27,54 +25,15 @@ import {
   writeSite,
   writeToc,
 } from "../website/build.mjs";
-
-const FIXTURE = `# Test List
-
-[![badge](https://example.com/badge.svg)](https://example.com)
-
-A list for [tests](https://example.com/tests).
-
-## Contents
-
-<!-- toc -->
-- [Alpha Tools](#alpha-tools)
-- [Beta](#beta)
-<!-- tocstop -->
-
-## Alpha Tools
-<!-- page: alpha -->
-
-*Things for alpha.*
-
-- [One](https://one.example) - First tool. ([code](https://github.com/x/one))
-- Group
-  - [Two](https://two.example) - Nested tool.
-
-### Sub Part
-
-- \`!cmd\` - Runs a command.
-- See [Beta](#beta), [the sub part](#sub-part), and the [guide](GUIDE.md).
-
-\`\`\`bash
-## not a heading
-\`\`\`
-
-## Beta
-<!-- page: beta -->
-
-*Things for beta, next to [Alpha](#alpha-tools).*
-
-- [Three](https://three.example) - Third tool. <script>alert(1)</script>
-`;
+import { FIXTURE, STALE_TOC, makeRepo } from "./fixtures.mjs";
 
 let repoRoot;
 
-before(() => {
-  repoRoot = mkdtempSync(join(tmpdir(), "awesome-steem-test-"));
-  writeFileSync(join(repoRoot, "GUIDE.md"), "guide\n");
+beforeAll(() => {
+  repoRoot = makeRepo();
 });
 
-after(() => {
+afterAll(() => {
   rmSync(repoRoot, { recursive: true, force: true });
 });
 
@@ -176,6 +135,25 @@ describe("links", () => {
     assert.ok(body.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
   });
 
+  test("links to repository files point to GitHub", () => {
+    mkdirSync(join(repoRoot, "docs"), { recursive: true });
+    const text = `${FIXTURE}\n- ![logo](GUIDE.md) [docs](docs) [guide](GUIDE.md?plain=1#intro)\n`;
+    const body = String(build(text).pages[1].bodyHtml);
+    assert.ok(
+      body.includes(
+        'src="https://raw.githubusercontent.com/owner/name/main/GUIDE.md"',
+      ),
+    );
+    assert.ok(
+      body.includes('href="https://github.com/owner/name/tree/main/docs"'),
+    );
+    assert.ok(
+      body.includes(
+        'href="https://github.com/owner/name/blob/main/GUIDE.md?plain=1#intro"',
+      ),
+    );
+  });
+
   test("anchors follow GitHub", () => {
     assert.equal(githubAnchor("Tools / Utilities"), "tools--utilities");
     assert.equal(githubAnchor("RPC and Seed Nodes"), "rpc-and-seed-nodes");
@@ -207,11 +185,10 @@ describe("table of contents", () => {
   test("a stale table of contents is reported and rewritten", () => {
     const site = build();
     assert.equal(checkToc(FIXTURE, site), null);
-    const stale = FIXTURE.replace("- [Beta](#beta)\n", "");
-    const error = checkToc(stale, site);
+    const error = checkToc(STALE_TOC, site);
     assert.ok(error instanceof BuildError);
     assert.ok(error.message.includes("- [Beta](#beta)"));
-    assert.equal(writeToc(stale, site), FIXTURE);
+    assert.equal(writeToc(STALE_TOC, site), FIXTURE);
   });
 });
 
@@ -222,6 +199,41 @@ describe("output", () => {
     writeFileSync(join(out, "keep.txt"), "keep");
     assert.throws(() => writeSite(build(), out, DEFAULT_BASE_URL), UsageError);
     assert.ok(existsSync(join(out, "keep.txt")));
+  });
+
+  test("the link check finds broken internal links", () => {
+    const out = join(repoRoot, "checked");
+    writeSite(build(), out, DEFAULT_BASE_URL);
+    assert.deepEqual(checkOutput(out, DEFAULT_BASE_URL), []);
+
+    const page = join(out, "beta", "index.html");
+    const broken = [
+      '<a href="../nope/">x</a>',
+      '<a href="../alpha/#no-such-id">x</a>',
+      '<a href="#missing">x</a>',
+      '<a href="/elsewhere/">x</a>',
+      '<img src="../assets/gone.png" alt="">',
+    ].join("");
+    writeFileSync(
+      page,
+      readFileSync(page, "utf8").replace("</main>", `${broken}</main>`),
+    );
+    const index = join(out, "search.json");
+    writeFileSync(
+      index,
+      readFileSync(index, "utf8").replace(
+        '"url":"alpha/#sub-part"',
+        '"url":"gone/"',
+      ),
+    );
+    assert.deepEqual(checkOutput(out, DEFAULT_BASE_URL), [
+      `beta${sep}index.html: ../nope/ -> nope does not exist`,
+      `beta${sep}index.html: ../alpha/#no-such-id -> no element with id "no-such-id"`,
+      `beta${sep}index.html: #missing -> no element with id "missing"`,
+      `beta${sep}index.html: /elsewhere/ -> absolute path outside /awesome-steem/`,
+      `beta${sep}index.html: ../assets/gone.png -> assets${sep}gone.png does not exist`,
+      "search.json: gone/ -> gone does not exist",
+    ]);
   });
 });
 

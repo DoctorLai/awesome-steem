@@ -942,8 +942,12 @@ Options:
   --write-toc      regenerate the README table of contents
   -h, --help       show this help`;
 
-/** Runs the command line; returns the process exit code. */
-export function main(argv = process.argv.slice(2)) {
+/**
+ * Runs the command line; returns the process exit code. `readme` is the file to
+ * read (and, with --write-toc, rewrite); relative links in it are checked
+ * against its directory.
+ */
+export function main(argv = process.argv.slice(2), { readme = README } = {}) {
   let args;
   try {
     ({ values: args } = parseArgs({
@@ -973,12 +977,12 @@ export function main(argv = process.argv.slice(2)) {
     return 2;
   }
 
-  const text = readFileSync(README, "utf8");
+  const text = readFileSync(readme, "utf8");
   let site;
   try {
-    site = buildSite(text, { repo: args.repo });
+    site = buildSite(text, { repo: args.repo, repoRoot: dirname(readme) });
     if (args["write-toc"]) {
-      writeFileSync(README, writeToc(text, site));
+      writeFileSync(readme, writeToc(text, site));
       console.log(
         `Updated the table of contents in README.md (${site.pages.length} sections).`,
       );
