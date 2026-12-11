@@ -57,6 +57,7 @@ To add or fix an entry, read the [contribution guidelines](CONTRIBUTING.md) and 
 - [Boylikegirl](https://boylikegirl.club/community) - By [@boylikegirl](https://steemit.com/@boylikegirl).
 - [SteemX](https://steemx.org/) - By [@bountyking5](https://steemit.com/@bountyking5).
 - [steemit.moecki.online](https://steemit.moecki.online/) - By [@moecki](https://steemit.com/@moecki).
+- [STEEM ONE](https://steemone.com/) - Frontend with a feed, post editor, wallet, DAO proposal and witness pages, a witness node monitor, and games. By [@friends.witness](https://steemit.com/@friends.witness).
 
 ## Wallets
 <!-- page: wallets -->
@@ -140,6 +141,7 @@ Wallet extensions such as Steem Keychain are listed under [Wallets](#wallets).
 
 - [Steem Retro Games](https://steem-retrogames.com/) - By [@time.foundation](https://steemit.com/@time.foundation) and [@italygame](https://steemit.com/@italygame).
 - [Steem Memory Game](https://memory-game.steemhub.tech/) - Memory game that pays STEEM rewards. By [@kafio](https://steemit.com/@kafio).
+- [Steem Snake](https://steemone.com/games/) - Snake game on STEEM ONE with solo and squad matches. The top 10 players of each season share a STEEM prize pool. By [@friends.witness](https://steemit.com/@friends.witness).
 
 ### Directories
 
@@ -204,7 +206,7 @@ Trading pairs were checked against each exchange's public API on 2026-12-11.
 ## DeFi
 <!-- page: defi -->
 
-*Swap STEEM and SBD to other coins, and tokens from the Steem community.*
+*Swaps and bridges for STEEM and SBD, and tokens from the Steem community.*
 
 - [SteemDEX](https://steemdex.com/) - Swap STEEM and SBD. By [@steemfy](https://steemit.com/@steemfy).
 
@@ -219,6 +221,13 @@ Swap STEEM or SBD to other coins with SteemYY, by [@justyy](https://steemit.com/
 - [STEEM/SBD to BTS](https://steemyy.com/steem2bts.php)
 - [STEEM/SBD to ETH](https://steemyy.com/steem2eth.php)
 - [STEEM/SBD to SOL](https://steemyy.com/steem2sol.php)
+
+### SteemVM
+
+SteemVM is an EVM-compatible chain for Steem. STEEM and SBD sent to the [@svm.bank](https://steemitwallet.com/@svm.bank) gateway are bridged to SteemVM, where they work with MetaMask and Solidity contracts. By [@blaze.apps](https://steemit.com/@blaze.apps). ([code](https://github.com/blazeapps007/SteemVirtualMachine-EVM))
+
+- [SteemVM Docs](https://docs.svmapp.com/) - Docs for the SteemVM EVM chain: building dApps, running a node or validator, the bridge, the name service, and the APIs.
+- [SvmApp](https://www.svmapp.com/) - Web app for SteemVM: wallet, bridge, staking, validators, governance, and live STEEM and SBD reserves.
 
 ### PUSS Meme
 
