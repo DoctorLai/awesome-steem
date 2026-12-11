@@ -1,0 +1,24 @@
+{
+  "name": "awesome-steem",
+  "private": true,
+  "description": "A curated list of Steem resources, published as a website built from README.md",
+  "license": "Unlicense",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doctorlai/awesome-steem.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node website/build.mjs",
+    "check:readme": "node website/build.mjs --check",
+    "check": "npm test && npm run check:readme && npm run build",
+    "toc": "node website/build.mjs --write-toc",
+    "start": "node website/serve.mjs"
+  },
+  "devDependencies": {
+    "markdown-it": "15.0.3"
+  }
+}

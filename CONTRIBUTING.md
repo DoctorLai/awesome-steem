@@ -37,21 +37,20 @@ Each `##` section of README.md is one page of the website. A section starts like
 - The italic line is the page description. It is shown at the top of the page, on the home page card, and in the page's meta description.
 - `###` subsections are allowed. Their anchors work on the website too, for example `/exchanges/#sbd`.
 - Links to other sections, such as `[Wallets](#wallets)`, are rewritten to point at the right page.
-- When you add, rename, or reorder a `##` section, update the list under `## Contents`. `python website/build.py --write-toc` does it for you.
+- When you add, rename, or reorder a `##` section, update the list under `## Contents`. `npm run toc` does it for you.
 - The website shows raw HTML as plain text, so use Markdown.
 
 ## Preview the website
 
-You need Python 3.10 or newer.
+You need Node.js 22 or newer. [website/build.mjs](website/build.mjs) builds the site with [markdown-it](https://github.com/markdown-it/markdown-it), its only dependency.
 
 ```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install -r website/requirements.txt
-python -m unittest discover -s tests   # generator tests
-python website/build.py --check        # validate README.md, write nothing
-python website/build.py                # write the site to _site/
-python -m http.server -d _site         # open http://localhost:8000/
+npm ci                 # install dependencies
+npm test               # run the generator tests
+npm run check:readme   # validate README.md, write nothing
+npm run build          # write the site to _site/
+npm start              # build, then serve _site/ at http://localhost:8000/
+npm run check          # npm test, npm run check:readme, and npm run build
 ```
 
-The build fails when a section has no page marker or description, when a link points to a missing anchor or file, or when the generated site has a broken internal link. [pages.yml](.github/workflows/pages.yml) runs the same commands on every pull request and deploys `main` to GitHub Pages. [links.yml](.github/workflows/links.yml) checks every external link in README.md once a week.
+The build fails when a section has no page marker or description, when a link points to a missing anchor or file, or when the generated site has a broken internal link. [pages.yml](.github/workflows/pages.yml) runs the same npm scripts on every pull request and deploys `main` to GitHub Pages. [links.yml](.github/workflows/links.yml) checks every external link in README.md once a week.

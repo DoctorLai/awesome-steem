@@ -1,6 +1,6 @@
 // Awesome Steem site script. The site works without it; it adds two things:
 // 1. Redirects anchors of the old single-page site (e.g. /#swap-tools) to their new pages.
-// 2. Searches every entry, using search.json written by website/build.py.
+// 2. Searches every entry, using search.json written by website/build.mjs.
 (function () {
   "use strict";
 
@@ -40,7 +40,14 @@
         .then(function (data) {
           data.entries.forEach(function (entry) {
             var page = data.pages[entry.page];
-            entry.haystack = [entry.name, entry.description, entry.group, page.title].join(" ").toLowerCase();
+            entry.haystack = [
+              entry.name,
+              entry.description,
+              entry.group,
+              page.title,
+            ]
+              .join(" ")
+              .toLowerCase();
           });
           return data;
         })
@@ -97,8 +104,13 @@
       if (entry.description) {
         link.append(element("span", "result-desc", entry.description));
       }
-      var where = element("a", "result-page", page.title + (entry.group ? " › " + entry.group : ""));
-      where.href = root + page.slug + "/" + (entry.anchor ? "#" + entry.anchor : "");
+      var where = element(
+        "a",
+        "result-page",
+        page.title + (entry.group ? " › " + entry.group : ""),
+      );
+      where.href =
+        root + page.slug + "/" + (entry.anchor ? "#" + entry.anchor : "");
       item.append(link, where);
       list.append(item);
     });
@@ -106,9 +118,11 @@
     if (!matches.length) {
       status.textContent = "No entries match “" + query + "”.";
     } else if (matches.length > MAX_RESULTS) {
-      status.textContent = matches.length + " matches; showing the first " + MAX_RESULTS + ".";
+      status.textContent =
+        matches.length + " matches; showing the first " + MAX_RESULTS + ".";
     } else {
-      status.textContent = matches.length === 1 ? "1 match." : matches.length + " matches.";
+      status.textContent =
+        matches.length === 1 ? "1 match." : matches.length + " matches.";
     }
     panel.hidden = false;
   }
@@ -131,9 +145,10 @@
       },
       function () {
         list.replaceChildren();
-        status.textContent = "Search is unavailable. Browse the sections instead.";
+        status.textContent =
+          "Search is unavailable. Browse the sections instead.";
         panel.hidden = false;
-      }
+      },
     );
   }
 
@@ -151,8 +166,16 @@
     }
   });
   document.addEventListener("keydown", function (event) {
-    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) || event.target.isContentEditable;
-    if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    var typing =
+      /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) ||
+      event.target.isContentEditable;
+    if (
+      event.key === "/" &&
+      !typing &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey
+    ) {
       event.preventDefault();
       input.focus();
     }

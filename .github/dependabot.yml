@@ -7,10 +7,10 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
-  - package-ecosystem: pip
-    directory: /website
+  - package-ecosystem: npm
+    directory: /
     schedule:
       interval: monthly
     groups:
-      python:
+      npm:
         patterns: ["*"]
