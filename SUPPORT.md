@@ -2,7 +2,7 @@
 
 To report a wrong, broken, or missing entry, [open an issue](https://github.com/doctorlai/awesome-steem/issues/new/choose) or edit README.md in a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) describes the entry format.
 
-To report a problem with the website, open an issue with the page URL, your browser, what you did, and what you expected.
+To report a problem with the website, including a wrong translation, use the [website problem form](https://github.com/doctorlai/awesome-steem/issues/new?template=website-problem.yml). Include the page URL, your browser, what you did, and what you expected. To fix a translation yourself, edit its file in `website/lang/`; [CONTRIBUTING.md](CONTRIBUTING.md#translate-the-website) describes the format.
 
 Questions about a listed site or tool go to its author, who is credited on the entry as `By @account`. This repository only links to it.
 

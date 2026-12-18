@@ -1,7 +1,29 @@
 # Awesome Steem
 
-[![Pages](https://github.com/doctorlai/awesome-steem/actions/workflows/pages.yml/badge.svg)](https://github.com/doctorlai/awesome-steem/actions/workflows/pages.yml)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+[![CI](https://github.com/doctorlai/awesome-steem/actions/workflows/ci.yml/badge.svg)](https://github.com/doctorlai/awesome-steem/actions/workflows/ci.yml)
+[![Deploy](https://github.com/doctorlai/awesome-steem/actions/workflows/deploy.yml/badge.svg)](https://github.com/doctorlai/awesome-steem/actions/workflows/deploy.yml)
+[![Links](https://github.com/doctorlai/awesome-steem/actions/workflows/links.yml/badge.svg)](https://github.com/doctorlai/awesome-steem/actions/workflows/links.yml)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fdoctorlai.github.io%2Fawesome-steem%2F&label=website)](https://doctorlai.github.io/awesome-steem/)
+[![Entries](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fawesome-steem%2Fbadges%2Fentries.json)](https://doctorlai.github.io/awesome-steem/)
 [![License: MIT](https://img.shields.io/github/license/doctorlai/awesome-steem)](LICENSE)
+
+[![Last commit](https://img.shields.io/github/last-commit/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/m/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem/graphs/commit-activity)
+[![Open issues](https://img.shields.io/github/issues/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem/issues)
+[![Open pull requests](https://img.shields.io/github/issues-pr/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem/pulls)
+[![Stars](https://img.shields.io/github/stars/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem)
+[![Forks](https://img.shields.io/github/forks/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem/forks)
+[![Watchers](https://img.shields.io/github/watchers/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem)
+[![Repo size](https://img.shields.io/github/repo-size/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem)
+
+[![Top language](https://img.shields.io/github/languages/top/doctorlai/awesome-steem)](https://github.com/doctorlai/awesome-steem)
+[![JavaScript](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fawesome-steem%2Fbadges%2Fjavascript.json)](.github/workflows/badges.yml)
+[![Node.js](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fawesome-steem%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=nodedotjs&logoColor=white&color=339933)](package.json)
+[![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://prettier.io)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Privacy: no tracking](https://img.shields.io/badge/privacy-no%20tracking-brightgreen)](PRIVACY.md)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/awesome-steem)
 
 <p align="center">
   <img src="https://steemyy.com/images/steem-crypto.png" alt="Steem logo" width="160">
@@ -9,7 +31,7 @@
 
 A curated list of resources for the [Steem](https://steem.com) blockchain: frontends, wallets, block explorers, tools, exchanges, witness tools, RPC nodes, and SDKs.
 
-The list is also published at <https://doctorlai.github.io/awesome-steem/>, with one page per section. For example, [RPC and Seed Nodes](https://doctorlai.github.io/awesome-steem/rpc_nodes/) is at `/rpc_nodes/`.
+The list is also published at <https://doctorlai.github.io/awesome-steem/>, with one page per section. For example, [RPC and Seed Nodes](https://doctorlai.github.io/awesome-steem/rpc_nodes/) is at `/rpc_nodes/`. The website searches every entry, and a search can be linked, such as [`?q=wallet`](https://doctorlai.github.io/awesome-steem/?q=wallet). It has a dark theme, copy buttons for RPC node URLs and commands, and an interface in 25 languages, including Simplified and Traditional Chinese. The entries themselves are in English.
 
 To add or fix an entry, read the [contribution guidelines](CONTRIBUTING.md) and open a pull request that edits this file.
 

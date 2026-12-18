@@ -2,7 +2,35 @@
 
 Notable changes to the list, the website, and the tooling. The [commit history](https://github.com/doctorlai/awesome-steem/commits/main) has every change.
 
-## Unreleased
+The website has no numbered releases. Its version is the date and short hash of the commit it was built from, shown in the footer of every page, such as `Version: 2026-12-18 (4eb0af0)`. The sections below are dated the same way.
+
+## 2026-12-18
+
+### Added
+
+- The website interface in 25 languages: Arabic, Bengali, Chinese (Simplified and Traditional), Dutch, English, Filipino, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Persian, Polish, Portuguese, Russian, Spanish, Thai, Turkish, Ukrainian, Urdu, and Vietnamese. The website uses the browser's language, and a menu in the footer changes it. The translations are in `website/lang/`; the build rejects a file whose messages, placeholders, or plural forms do not match `en.json`. The list stays in English.
+- A switch between the light and dark theme in the header. Links are yellow in the dark theme.
+- Copy buttons after RPC node URLs, bot commands, and code blocks.
+- Search links: a `?q=` parameter, such as `?q=wallet`, runs that search when the page opens.
+- The version in the footer of every page.
+- `sitemap.xml`, listing the home page and every section page.
+- README badges for CI, deployment, link checks, the website, the entry count, the license, activity, issues, pull requests, stars, forks, watchers, repository size, languages, Node.js, Prettier, privacy, and DeepWiki. `badges.yml` publishes the entry count and the JavaScript share of the code on the `badges` branch.
+- npm scripts: `ci`, `lint:fix`, `test:watch`, and `clean`.
+- Tests that run the page script, `website/assets/site.js`, in jsdom, and tests for the translations and the badge script. Coverage counts all three.
+- Issue forms for website problems, including translations, and for feature ideas.
+
+### Changed
+
+- `pages.yml` is split into `ci.yml`, which checks every pull request and push to `main`, and `deploy.yml`, which deploys `main` to GitHub Pages. The check names are unchanged.
+- The website saves the theme and language choices in `localStorage`, under keys that start with `awesome-steem:`. PRIVACY.md lists them.
+- Dependabot commit messages start with `build(deps)` or `ci(deps)`.
+
+### Fixed
+
+- An address with a malformed anchor, such as `#%E0%A4%A`, stopped the page script, so search did not load. An anchor such as `#constructor` matched a built-in object property and sent the browser to a broken address.
+- The skip link had white text on light blue in the dark theme, a contrast ratio of about 2.3:1.
+
+## 2026-12-11
 
 ### Added
 
