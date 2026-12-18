@@ -1,0 +1,60 @@
+{
+  "name": "Українська",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Перейти до вмісту",
+    "searchLabel": "Пошук за всіма записами",
+    "searchPlaceholder": {
+      "one": "Пошук у {count} записі",
+      "few": "Пошук у {count} записах",
+      "many": "Пошук у {count} записах",
+      "other": "Пошук у {count} запису"
+    },
+    "searchMatches": {
+      "one": "Знайдено {count} запис.",
+      "few": "Знайдено {count} записи.",
+      "many": "Знайдено {count} записів.",
+      "other": "Знайдено {count} запису."
+    },
+    "searchShowingFirst": "Показано перші {max}.",
+    "searchNoMatches": "Немає записів, що відповідають «{query}».",
+    "searchUnavailable": "Пошук недоступний. Перегляньте розділи.",
+    "darkTheme": "Темна тема",
+    "language": "Мова",
+    "sections": "Розділи",
+    "home": "Головна",
+    "stats": "{entries} у {sections}. Натисніть {key}, щоб шукати серед усіх.",
+    "entryCount": {
+      "one": "{count} запис",
+      "few": "{count} записи",
+      "many": "{count} записів",
+      "other": "{count} запису"
+    },
+    "sectionCount": {
+      "one": "{count} розділі",
+      "few": "{count} розділах",
+      "many": "{count} розділах",
+      "other": "{count} розділу"
+    },
+    "contributing": "Як долучитися",
+    "contributingText": "Сайт заново збирається з {readme} після кожного push у {main}. Щоб додати або виправити запис, відредагуйте README.md і відкрийте pull request. Формат записів описано в {guidelines}.",
+    "guidelinesLink": "правилах участі",
+    "onThisPage": "На цій сторінці",
+    "viewInReadme": "Переглянути в README.md",
+    "previous": "Назад",
+    "next": "Далі",
+    "pagerLabel": "Попередній і наступний розділи",
+    "copy": "Копіювати",
+    "copied": "Скопійовано",
+    "notFound": "Сторінку не знайдено",
+    "notFoundText": "За цією адресою немає сторінки. Ось розділи {site}:",
+    "generatedFrom": "Створено з {readme}",
+    "version": "Версія: {version}",
+    "license": "Ліцензія MIT",
+    "editReadme": "Редагувати README.md",
+    "suggestResource": "Запропонувати ресурс",
+    "contributionGuidelines": "Правила участі",
+    "privacy": "Конфіденційність",
+    "changelog": "Журнал змін"
+  }
+}

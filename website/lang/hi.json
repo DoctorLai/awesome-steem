@@ -1,0 +1,52 @@
+{
+  "name": "हिन्दी",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "मुख्य सामग्री पर जाएँ",
+    "searchLabel": "सभी प्रविष्टियाँ खोजें",
+    "searchPlaceholder": {
+      "one": "{count} प्रविष्टि में खोजें",
+      "other": "{count} प्रविष्टियों में खोजें"
+    },
+    "searchMatches": {
+      "one": "{count} परिणाम मिला।",
+      "other": "{count} परिणाम मिले।"
+    },
+    "searchShowingFirst": "पहले {max} दिखाए जा रहे हैं।",
+    "searchNoMatches": "“{query}” से कोई प्रविष्टि मेल नहीं खाती।",
+    "searchUnavailable": "खोज उपलब्ध नहीं है। कृपया अनुभाग ब्राउज़ करें।",
+    "darkTheme": "डार्क थीम",
+    "language": "भाषा",
+    "sections": "अनुभाग",
+    "home": "होम",
+    "stats": "{sections} में {entries}। सभी को खोजने के लिए {key} दबाएँ।",
+    "entryCount": {
+      "one": "{count} प्रविष्टि",
+      "other": "{count} प्रविष्टियाँ"
+    },
+    "sectionCount": {
+      "one": "{count} अनुभाग",
+      "other": "{count} अनुभागों"
+    },
+    "contributing": "योगदान करें",
+    "contributingText": "{main} पर हर push के बाद यह साइट {readme} से दोबारा बनाई जाती है। कोई प्रविष्टि जोड़ने या सुधारने के लिए README.md संपादित करें और pull request खोलें। प्रविष्टि का प्रारूप {guidelines} में बताया गया है।",
+    "guidelinesLink": "योगदान दिशानिर्देशों",
+    "onThisPage": "इस पृष्ठ पर",
+    "viewInReadme": "README.md में देखें",
+    "previous": "पिछला",
+    "next": "अगला",
+    "pagerLabel": "पिछला और अगला अनुभाग",
+    "copy": "कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "notFound": "पृष्ठ नहीं मिला",
+    "notFoundText": "इस पते पर कोई पृष्ठ नहीं है। {site} के अनुभाग ये हैं:",
+    "generatedFrom": "{readme} से बनाया गया",
+    "version": "संस्करण: {version}",
+    "license": "MIT लाइसेंस",
+    "editReadme": "README.md संपादित करें",
+    "suggestResource": "संसाधन सुझाएँ",
+    "contributionGuidelines": "योगदान दिशानिर्देश",
+    "privacy": "गोपनीयता",
+    "changelog": "परिवर्तन लॉग"
+  }
+}

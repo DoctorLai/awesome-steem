@@ -1,0 +1,52 @@
+{
+  "name": "Deutsch",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Zum Inhalt springen",
+    "searchLabel": "Alle Einträge durchsuchen",
+    "searchPlaceholder": {
+      "one": "{count} Eintrag durchsuchen",
+      "other": "{count} Einträge durchsuchen"
+    },
+    "searchMatches": {
+      "one": "{count} Treffer.",
+      "other": "{count} Treffer."
+    },
+    "searchShowingFirst": "Die ersten {max} werden angezeigt.",
+    "searchNoMatches": "Keine Einträge passen zu „{query}“.",
+    "searchUnavailable": "Die Suche ist nicht verfügbar. Sehen Sie sich stattdessen die Abschnitte an.",
+    "darkTheme": "Dunkles Design",
+    "language": "Sprache",
+    "sections": "Abschnitte",
+    "home": "Startseite",
+    "stats": "{entries} in {sections}. Drücken Sie {key}, um alle zu durchsuchen.",
+    "entryCount": {
+      "one": "{count} Eintrag",
+      "other": "{count} Einträge"
+    },
+    "sectionCount": {
+      "one": "{count} Abschnitt",
+      "other": "{count} Abschnitten"
+    },
+    "contributing": "Mitwirken",
+    "contributingText": "Diese Website wird bei jedem Push auf {main} aus {readme} neu erstellt. Um einen Eintrag hinzuzufügen oder zu korrigieren, bearbeiten Sie README.md und öffnen Sie einen Pull Request. Die {guidelines} beschreiben das Format der Einträge.",
+    "guidelinesLink": "Beitragsrichtlinien",
+    "onThisPage": "Auf dieser Seite",
+    "viewInReadme": "In README.md ansehen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "pagerLabel": "Vorheriger und nächster Abschnitt",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "notFound": "Seite nicht gefunden",
+    "notFoundText": "Unter dieser Adresse gibt es keine Seite. Das sind die Abschnitte von {site}:",
+    "generatedFrom": "Erstellt aus {readme}",
+    "version": "Version: {version}",
+    "license": "MIT-Lizenz",
+    "editReadme": "README.md bearbeiten",
+    "suggestResource": "Ressource vorschlagen",
+    "contributionGuidelines": "Beitragsrichtlinien",
+    "privacy": "Datenschutz",
+    "changelog": "Änderungsprotokoll"
+  }
+}

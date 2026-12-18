@@ -1,0 +1,52 @@
+{
+  "name": "বাংলা",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "মূল বিষয়বস্তুতে যান",
+    "searchLabel": "সব এন্ট্রিতে খুঁজুন",
+    "searchPlaceholder": {
+      "one": "{count}টি এন্ট্রিতে খুঁজুন",
+      "other": "{count}টি এন্ট্রিতে খুঁজুন"
+    },
+    "searchMatches": {
+      "one": "{count}টি ফলাফল।",
+      "other": "{count}টি ফলাফল।"
+    },
+    "searchShowingFirst": "প্রথম {max}টি দেখানো হচ্ছে।",
+    "searchNoMatches": "“{query}”-এর সঙ্গে মেলে এমন কোনো এন্ট্রি নেই।",
+    "searchUnavailable": "অনুসন্ধান এখন উপলব্ধ নয়। বিভাগগুলো ঘুরে দেখুন।",
+    "darkTheme": "ডার্ক থিম",
+    "language": "ভাষা",
+    "sections": "বিভাগ",
+    "home": "হোম",
+    "stats": "{sections} {entries}। সব খুঁজতে {key} চাপুন।",
+    "entryCount": {
+      "one": "{count}টি এন্ট্রি",
+      "other": "{count}টি এন্ট্রি"
+    },
+    "sectionCount": {
+      "one": "{count}টি বিভাগে",
+      "other": "{count}টি বিভাগে"
+    },
+    "contributing": "অবদান রাখুন",
+    "contributingText": "{main}-এ প্রতিটি push-এর পর {readme} থেকে এই সাইটটি নতুন করে তৈরি হয়। কোনো এন্ট্রি যোগ বা সংশোধন করতে README.md সম্পাদনা করে একটি pull request খুলুন। এন্ট্রির ফরম্যাট {guidelines}-এ বর্ণনা করা আছে।",
+    "guidelinesLink": "অবদানের নির্দেশিকা",
+    "onThisPage": "এই পৃষ্ঠায়",
+    "viewInReadme": "README.md-তে দেখুন",
+    "previous": "আগের",
+    "next": "পরের",
+    "pagerLabel": "আগের ও পরের বিভাগ",
+    "copy": "কপি করুন",
+    "copied": "কপি হয়েছে",
+    "notFound": "পৃষ্ঠাটি পাওয়া যায়নি",
+    "notFoundText": "এই ঠিকানায় কোনো পৃষ্ঠা নেই। {site}-এর বিভাগগুলো হলো:",
+    "generatedFrom": "{readme} থেকে তৈরি",
+    "version": "সংস্করণ: {version}",
+    "license": "MIT লাইসেন্স",
+    "editReadme": "README.md সম্পাদনা করুন",
+    "suggestResource": "রিসোর্স প্রস্তাব করুন",
+    "contributionGuidelines": "অবদানের নির্দেশিকা",
+    "privacy": "গোপনীয়তা",
+    "changelog": "পরিবর্তনের তালিকা"
+  }
+}

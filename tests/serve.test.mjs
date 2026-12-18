@@ -42,6 +42,7 @@ beforeAll(async () => {
     "rpc_nodes/index.html": "<h1>nodes</h1>",
     "404.html": "<h1>missing</h1>",
     "search.json": "{}",
+    "sitemap.xml": "<urlset/>",
     "data.bin": "x",
   });
 });
@@ -74,6 +75,10 @@ describe("preview server", () => {
     assert.equal(
       (await get(site, "/search.json")).type,
       "application/json; charset=utf-8",
+    );
+    assert.equal(
+      (await get(site, "/sitemap.xml")).type,
+      "application/xml; charset=utf-8",
     );
     assert.equal(
       (await get(site, "/data.bin")).type,

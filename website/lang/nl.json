@@ -1,0 +1,52 @@
+{
+  "name": "Nederlands",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Naar de inhoud",
+    "searchLabel": "Alle items doorzoeken",
+    "searchPlaceholder": {
+      "one": "{count} item doorzoeken",
+      "other": "{count} items doorzoeken"
+    },
+    "searchMatches": {
+      "one": "{count} resultaat.",
+      "other": "{count} resultaten."
+    },
+    "searchShowingFirst": "De eerste {max} worden getoond.",
+    "searchNoMatches": "Geen items gevonden voor ‘{query}’.",
+    "searchUnavailable": "Zoeken is niet beschikbaar. Blader in plaats daarvan door de secties.",
+    "darkTheme": "Donker thema",
+    "language": "Taal",
+    "sections": "Secties",
+    "home": "Home",
+    "stats": "{entries} in {sections}. Druk op {key} om ze allemaal te doorzoeken.",
+    "entryCount": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "sectionCount": {
+      "one": "{count} sectie",
+      "other": "{count} secties"
+    },
+    "contributing": "Bijdragen",
+    "contributingText": "Deze site wordt bij elke push naar {main} opnieuw opgebouwd uit {readme}. Wil je een item toevoegen of corrigeren, bewerk dan README.md en open een pull request. De {guidelines} beschrijven de opmaak van items.",
+    "guidelinesLink": "richtlijnen voor bijdragen",
+    "onThisPage": "Op deze pagina",
+    "viewInReadme": "Bekijken in README.md",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "pagerLabel": "Vorige en volgende sectie",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "notFound": "Pagina niet gevonden",
+    "notFoundText": "Op dit adres staat geen pagina. Dit zijn de secties van {site}:",
+    "generatedFrom": "Gegenereerd uit {readme}",
+    "version": "Versie: {version}",
+    "license": "MIT-licentie",
+    "editReadme": "README.md bewerken",
+    "suggestResource": "Een bron voorstellen",
+    "contributionGuidelines": "Richtlijnen voor bijdragen",
+    "privacy": "Privacy",
+    "changelog": "Wijzigingslogboek"
+  }
+}

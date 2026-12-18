@@ -120,6 +120,7 @@ describe("command line", () => {
   });
 
   test("a build writes the site and warns about a stale table of contents", () => {
+    vi.stubEnv("SOURCE_DATE_EPOCH", "1797552000");
     const out = join(dir, "site");
     const code = main(["--out", out, "--base-url", "http://localhost:9000"], {
       readme: readme(STALE_TOC),
@@ -132,8 +133,15 @@ describe("command line", () => {
         '<link rel="canonical" href="http://localhost:9000/beta/">',
       ),
     );
-    assert.ok(page.includes(`/commit/${SHA}"`));
+    assert.ok(page.includes(`/commit/${SHA}"><code>0123456</code></a>)`));
+    assert.ok(page.includes('Version: <span data-slot="version">2026-12-18 ('));
     assert.ok(existsSync(join(out, "alpha", "index.html")));
+    assert.ok(existsSync(join(out, "lang", "zh-TW.json")));
+    assert.ok(
+      readFileSync(join(out, "sitemap.xml"), "utf8").includes(
+        "<loc>http://localhost:9000/alpha/</loc><lastmod>2026-12-18</lastmod>",
+      ),
+    );
     assert.match(output.log.at(-1), /^Wrote 2 pages with 5 entries to /);
   });
 

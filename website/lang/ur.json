@@ -1,0 +1,52 @@
+{
+  "name": "اردو",
+  "dir": "rtl",
+  "messages": {
+    "skipLink": "مواد پر جائیں",
+    "searchLabel": "تمام اندراجات میں تلاش کریں",
+    "searchPlaceholder": {
+      "one": "{count} اندراج میں تلاش کریں",
+      "other": "{count} اندراجات میں تلاش کریں"
+    },
+    "searchMatches": {
+      "one": "{count} نتیجہ۔",
+      "other": "{count} نتائج۔"
+    },
+    "searchShowingFirst": "پہلے {max} دکھائے جا رہے ہیں۔",
+    "searchNoMatches": "“{query}” سے کوئی اندراج نہیں ملتا۔",
+    "searchUnavailable": "تلاش دستیاب نہیں ہے۔ اس کے بجائے حصے دیکھیں۔",
+    "darkTheme": "ڈارک تھیم",
+    "language": "زبان",
+    "sections": "حصے",
+    "home": "ہوم",
+    "stats": "{sections} میں {entries}۔ سب میں تلاش کرنے کے لیے {key} دبائیں۔",
+    "entryCount": {
+      "one": "{count} اندراج",
+      "other": "{count} اندراجات"
+    },
+    "sectionCount": {
+      "one": "{count} حصے",
+      "other": "{count} حصوں"
+    },
+    "contributing": "تعاون کریں",
+    "contributingText": "{main} پر ہر push کے بعد یہ سائٹ {readme} سے دوبارہ بنائی جاتی ہے۔ کوئی اندراج شامل کرنے یا درست کرنے کے لیے README.md میں ترمیم کریں اور pull request کھولیں۔ اندراج کا فارمیٹ {guidelines} میں بیان کیا گیا ہے۔",
+    "guidelinesLink": "تعاون کے رہنما اصولوں",
+    "onThisPage": "اس صفحے پر",
+    "viewInReadme": "README.md میں دیکھیں",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "pagerLabel": "پچھلا اور اگلا حصہ",
+    "copy": "کاپی کریں",
+    "copied": "کاپی ہو گیا",
+    "notFound": "صفحہ نہیں ملا",
+    "notFoundText": "اس پتے پر کوئی صفحہ نہیں ہے۔ {site} کے حصے یہ ہیں:",
+    "generatedFrom": "{readme} سے بنایا گیا",
+    "version": "ورژن: {version}",
+    "license": "MIT لائسنس",
+    "editReadme": "README.md میں ترمیم کریں",
+    "suggestResource": "کوئی وسیلہ تجویز کریں",
+    "contributionGuidelines": "تعاون کے رہنما اصول",
+    "privacy": "رازداری",
+    "changelog": "تبدیلیوں کا ریکارڈ"
+  }
+}

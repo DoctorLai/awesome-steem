@@ -1,0 +1,52 @@
+{
+  "name": "English",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Skip to content",
+    "searchLabel": "Search all entries",
+    "searchPlaceholder": {
+      "one": "Search {count} entry",
+      "other": "Search {count} entries"
+    },
+    "searchMatches": {
+      "one": "{count} match.",
+      "other": "{count} matches."
+    },
+    "searchShowingFirst": "Showing the first {max}.",
+    "searchNoMatches": "No entries match “{query}”.",
+    "searchUnavailable": "Search is unavailable. Browse the sections instead.",
+    "darkTheme": "Dark theme",
+    "language": "Language",
+    "sections": "Sections",
+    "home": "Home",
+    "stats": "{entries} in {sections}. Press {key} to search them all.",
+    "entryCount": {
+      "one": "{count} entry",
+      "other": "{count} entries"
+    },
+    "sectionCount": {
+      "one": "{count} section",
+      "other": "{count} sections"
+    },
+    "contributing": "Contributing",
+    "contributingText": "This site is rebuilt from {readme} on every push to {main}. To add or fix an entry, edit README.md and open a pull request. The {guidelines} describe the entry format.",
+    "guidelinesLink": "contribution guidelines",
+    "onThisPage": "On this page",
+    "viewInReadme": "View in README.md",
+    "previous": "Previous",
+    "next": "Next",
+    "pagerLabel": "Previous and next sections",
+    "copy": "Copy",
+    "copied": "Copied",
+    "notFound": "Page not found",
+    "notFoundText": "No page exists at this address. These are the sections of {site}:",
+    "generatedFrom": "Generated from {readme}",
+    "version": "Version: {version}",
+    "license": "MIT License",
+    "editReadme": "Edit README.md",
+    "suggestResource": "Suggest a resource",
+    "contributionGuidelines": "Contribution guidelines",
+    "privacy": "Privacy",
+    "changelog": "Changelog"
+  }
+}

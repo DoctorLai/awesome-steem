@@ -1,0 +1,52 @@
+{
+  "name": "فارسی",
+  "dir": "rtl",
+  "messages": {
+    "skipLink": "رفتن به محتوا",
+    "searchLabel": "جستجو در همهٔ موارد",
+    "searchPlaceholder": {
+      "one": "جستجو در {count} مورد",
+      "other": "جستجو در {count} مورد"
+    },
+    "searchMatches": {
+      "one": "{count} نتیجه.",
+      "other": "{count} نتیجه."
+    },
+    "searchShowingFirst": "{max} نتیجهٔ اول نمایش داده می‌شود.",
+    "searchNoMatches": "هیچ موردی با «{query}» مطابقت ندارد.",
+    "searchUnavailable": "جستجو در دسترس نیست. به جای آن بخش‌ها را مرور کنید.",
+    "darkTheme": "پوستهٔ تیره",
+    "language": "زبان",
+    "sections": "بخش‌ها",
+    "home": "خانه",
+    "stats": "{entries} در {sections}. برای جستجو در همهٔ آن‌ها {key} را فشار دهید.",
+    "entryCount": {
+      "one": "{count} مورد",
+      "other": "{count} مورد"
+    },
+    "sectionCount": {
+      "one": "{count} بخش",
+      "other": "{count} بخش"
+    },
+    "contributing": "مشارکت",
+    "contributingText": "این سایت با هر push به {main} از روی {readme} دوباره ساخته می‌شود. برای افزودن یا اصلاح یک مورد، README.md را ویرایش کنید و یک pull request باز کنید. قالب موارد در {guidelines} توضیح داده شده است.",
+    "guidelinesLink": "راهنمای مشارکت",
+    "onThisPage": "در این صفحه",
+    "viewInReadme": "مشاهده در README.md",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "pagerLabel": "بخش‌های قبلی و بعدی",
+    "copy": "کپی",
+    "copied": "کپی شد",
+    "notFound": "صفحه پیدا نشد",
+    "notFoundText": "در این نشانی صفحه‌ای وجود ندارد. بخش‌های {site} این‌ها هستند:",
+    "generatedFrom": "ساخته‌شده از {readme}",
+    "version": "نسخه: {version}",
+    "license": "مجوز MIT",
+    "editReadme": "ویرایش README.md",
+    "suggestResource": "پیشنهاد یک منبع",
+    "contributionGuidelines": "راهنمای مشارکت",
+    "privacy": "حریم خصوصی",
+    "changelog": "فهرست تغییرات"
+  }
+}

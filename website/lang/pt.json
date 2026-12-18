@@ -1,0 +1,56 @@
+{
+  "name": "Português",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Pular para o conteúdo",
+    "searchLabel": "Pesquisar em todas as entradas",
+    "searchPlaceholder": {
+      "one": "Pesquisar em {count} entrada",
+      "many": "Pesquisar em {count} de entradas",
+      "other": "Pesquisar em {count} entradas"
+    },
+    "searchMatches": {
+      "one": "{count} resultado.",
+      "many": "{count} de resultados.",
+      "other": "{count} resultados."
+    },
+    "searchShowingFirst": "Mostrando os primeiros {max}.",
+    "searchNoMatches": "Nenhuma entrada corresponde a “{query}”.",
+    "searchUnavailable": "A pesquisa não está disponível. Navegue pelas seções.",
+    "darkTheme": "Tema escuro",
+    "language": "Idioma",
+    "sections": "Seções",
+    "home": "Início",
+    "stats": "{entries} em {sections}. Pressione {key} para pesquisar em todas.",
+    "entryCount": {
+      "one": "{count} entrada",
+      "many": "{count} de entradas",
+      "other": "{count} entradas"
+    },
+    "sectionCount": {
+      "one": "{count} seção",
+      "many": "{count} de seções",
+      "other": "{count} seções"
+    },
+    "contributing": "Como contribuir",
+    "contributingText": "Este site é gerado novamente a partir do {readme} a cada push para {main}. Para adicionar ou corrigir uma entrada, edite o README.md e abra um pull request. As {guidelines} descrevem o formato das entradas.",
+    "guidelinesLink": "diretrizes de contribuição",
+    "onThisPage": "Nesta página",
+    "viewInReadme": "Ver no README.md",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "pagerLabel": "Seções anterior e próxima",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "notFound": "Página não encontrada",
+    "notFoundText": "Não há nenhuma página neste endereço. Estas são as seções de {site}:",
+    "generatedFrom": "Gerado a partir do {readme}",
+    "version": "Versão: {version}",
+    "license": "Licença MIT",
+    "editReadme": "Editar README.md",
+    "suggestResource": "Sugerir um recurso",
+    "contributionGuidelines": "Diretrizes de contribuição",
+    "privacy": "Privacidade",
+    "changelog": "Registro de alterações"
+  }
+}

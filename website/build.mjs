@@ -13,6 +13,10 @@
 // README table of contents between <!-- toc --> and <!-- tocstop -->. It is not
 // published, and --check fails when it does not list every page.
 //
+// The interface text (labels and buttons, not the list) comes from
+// website/lang/<code>.json; see website/i18n.mjs. The footer shows the version:
+// the commit date (UTC) and short commit hash, such as 2026-12-18 (4eb0af0).
+//
 // Usage (npm run build, npm run check:readme, and npm run toc run these):
 //
 //   node website/build.mjs              # write the site to _site/
@@ -38,6 +42,7 @@ import { parseArgs } from "node:util";
 
 import MarkdownIt from "markdown-it";
 
+import { TranslationError, loadLanguages, translator } from "./i18n.mjs";
 import {
   escapeHtml,
   renderIndex,
@@ -49,6 +54,7 @@ import {
 const WEBSITE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = dirname(WEBSITE);
 export const README = join(ROOT, "README.md");
+export const LANG_DIR = join(WEBSITE, "lang");
 export const DEFAULT_BASE_URL = "https://doctorlai.github.io/awesome-steem/";
 export const DEFAULT_REPO = "doctorlai/awesome-steem";
 const DEFAULT_OUT = join(ROOT, "_site");
@@ -719,6 +725,15 @@ function write(path, content) {
   writeFileSync(path, String(content));
 }
 
+function contentHash(content) {
+  return createHash("sha256").update(content).digest("hex").slice(0, 10);
+}
+
+/** Returns today's date in UTC as YYYY-MM-DD. */
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function normalizeBaseUrl(baseUrl) {
   const url = (baseUrl ?? "").trim() || DEFAULT_BASE_URL;
   const scheme = splitUrl(url).scheme.toLowerCase();
@@ -730,27 +745,79 @@ export function normalizeBaseUrl(baseUrl) {
   return url.endsWith("/") ? url : `${url}/`;
 }
 
-/** Writes the HTML pages, assets, and search index into outDir. */
+/** Returns sitemap.xml for the home page and every section page. */
+export function sitemap(site, baseUrl, date) {
+  const urls = [
+    baseUrl,
+    ...site.pages.map((page) => `${baseUrl}${page.slug}/`),
+  ];
+  const items = urls.map(
+    (url) =>
+      `  <url><loc>${escapeHtml(url)}</loc><lastmod>${date}</lastmod></url>\n`,
+  );
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    `${items.join("")}</urlset>\n`
+  );
+}
+
+/** Writes the language files to outDir/lang/; returns them for the language menu. */
+function writeLanguages(languages, outDir) {
+  return languages.map(({ code, name, dir, messages }) => {
+    const content = JSON.stringify({ dir, messages });
+    write(join(outDir, "lang", `${code}.json`), content);
+    return {
+      code,
+      name,
+      dir,
+      file: `lang/${code}.json?v=${contentHash(content)}`,
+    };
+  });
+}
+
+/**
+ * Writes the HTML pages, assets, language files, search index, and sitemap
+ * into outDir. `commit` and `date` (YYYY-MM-DD) are the version in the footer.
+ */
 export function writeSite(
   site,
   outDir,
   baseUrl,
-  { repo = DEFAULT_REPO, commit = null } = {},
+  {
+    repo = DEFAULT_REPO,
+    commit = null,
+    date = today(),
+    languages = loadLanguages(LANG_DIR),
+  } = {},
 ) {
+  const english = languages.find((language) => language.code === "en");
+  if (!english) {
+    throw new TranslationError("website/lang", "en.json is missing");
+  }
   prepareOutput(outDir);
   const assetsDir = join(WEBSITE, "assets");
   cpSync(assetsDir, join(outDir, "assets"), { recursive: true });
   const assets = {};
   for (const entry of readdirSync(assetsDir, { withFileTypes: true })) {
     if (entry.isFile()) {
-      const hash = createHash("sha256")
-        .update(readFileSync(join(assetsDir, entry.name)))
-        .digest("hex")
-        .slice(0, 10);
+      const hash = contentHash(readFileSync(join(assetsDir, entry.name)));
       assets[entry.name] = `${entry.name}?v=${hash}`;
     }
   }
-  const common = { site, repo, branch: BRANCH, commit, assets };
+  const i18n = {
+    t: translator(english),
+    messages: english.messages,
+    languages: writeLanguages(languages, outDir),
+  };
+  const common = {
+    site,
+    repo,
+    branch: BRANCH,
+    version: { commit, date },
+    assets,
+    i18n,
+  };
   write(
     join(outDir, "index.html"),
     renderIndex({
@@ -786,6 +853,7 @@ export function writeSite(
     }),
   );
   write(join(outDir, "search.json"), JSON.stringify(searchIndex(site)));
+  write(join(outDir, "sitemap.xml"), sitemap(site, baseUrl, date));
 }
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
@@ -821,7 +889,7 @@ function collectLinks(html) {
       const name = match[1].toLowerCase();
       if (name === "id") {
         ids.add(decodeEntities(value));
-      } else if (name === "href" || name === "src") {
+      } else if (name === "href" || name === "src" || name === "data-src") {
         links.push(decodeEntities(value));
       }
     }
@@ -911,20 +979,32 @@ function report(level, error) {
   }
 }
 
-function gitCommit() {
-  if (process.env.GITHUB_SHA) {
-    return process.env.GITHUB_SHA;
-  }
+function git(...args) {
   try {
-    const sha = execFileSync("git", ["rev-parse", "HEAD"], {
+    const output = execFileSync("git", args, {
       cwd: ROOT,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
-    return sha || null;
+    return output || null;
   } catch {
     return null;
   }
+}
+
+/**
+ * Returns the version shown in the footer: the commit being built
+ * ($GITHUB_SHA or HEAD) and its commit date in UTC. $SOURCE_DATE_EPOCH, in
+ * seconds, overrides the date; without either, the date is today.
+ */
+export function buildVersion() {
+  const commit = process.env.GITHUB_SHA || git("rev-parse", "HEAD");
+  const epoch =
+    process.env.SOURCE_DATE_EPOCH || git("log", "-1", "--format=%ct");
+  const date = /^\d+$/.test(epoch ?? "")
+    ? new Date(Number(epoch) * 1000).toISOString().slice(0, 10)
+    : today();
+  return { commit: commit || null, date };
 }
 
 const USAGE = `Usage: node website/build.mjs [options]
@@ -1015,9 +1095,9 @@ export function main(argv = process.argv.slice(2), { readme = README } = {}) {
   let baseUrl;
   try {
     baseUrl = normalizeBaseUrl(args["base-url"]);
-    writeSite(site, out, baseUrl, { repo: args.repo, commit: gitCommit() });
+    writeSite(site, out, baseUrl, { repo: args.repo, ...buildVersion() });
   } catch (error) {
-    if (error instanceof UsageError) {
+    if (error instanceof UsageError || error instanceof TranslationError) {
       console.error(`error: ${error.message}`);
       return 1;
     }

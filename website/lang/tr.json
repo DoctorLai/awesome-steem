@@ -1,0 +1,52 @@
+{
+  "name": "Türkçe",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "İçeriğe atla",
+    "searchLabel": "Tüm kayıtlarda ara",
+    "searchPlaceholder": {
+      "one": "{count} kayıtta ara",
+      "other": "{count} kayıtta ara"
+    },
+    "searchMatches": {
+      "one": "{count} sonuç.",
+      "other": "{count} sonuç."
+    },
+    "searchShowingFirst": "İlk {max} sonuç gösteriliyor.",
+    "searchNoMatches": "“{query}” ile eşleşen kayıt yok.",
+    "searchUnavailable": "Arama kullanılamıyor. Bunun yerine bölümlere göz atın.",
+    "darkTheme": "Koyu tema",
+    "language": "Dil",
+    "sections": "Bölümler",
+    "home": "Ana sayfa",
+    "stats": "{sections} içinde {entries}. Tümünde aramak için {key} tuşuna basın.",
+    "entryCount": {
+      "one": "{count} kayıt",
+      "other": "{count} kayıt"
+    },
+    "sectionCount": {
+      "one": "{count} bölüm",
+      "other": "{count} bölüm"
+    },
+    "contributing": "Katkıda bulunma",
+    "contributingText": "Bu site, {main} dalına yapılan her push'ta {readme} dosyasından yeniden oluşturulur. Bir kayıt eklemek veya düzeltmek için README.md dosyasını düzenleyip bir pull request açın. Kayıt biçimi {guidelines} içinde açıklanmıştır.",
+    "guidelinesLink": "katkı yönergeleri",
+    "onThisPage": "Bu sayfada",
+    "viewInReadme": "README.md'de görüntüle",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "pagerLabel": "Önceki ve sonraki bölümler",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "notFound": "Sayfa bulunamadı",
+    "notFoundText": "Bu adreste bir sayfa yok. {site} bölümleri şunlardır:",
+    "generatedFrom": "{readme} dosyasından oluşturuldu",
+    "version": "Sürüm: {version}",
+    "license": "MIT Lisansı",
+    "editReadme": "README.md'yi düzenle",
+    "suggestResource": "Kaynak öner",
+    "contributionGuidelines": "Katkı yönergeleri",
+    "privacy": "Gizlilik",
+    "changelog": "Değişiklik günlüğü"
+  }
+}
