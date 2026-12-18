@@ -2,15 +2,17 @@
 
 ## Supported versions
 
-Security fixes go to the latest code on `main` and the website built from it, <https://doctorlai.github.io/awesome-steem/>. Earlier versions are not maintained.
+Security fixes go to the latest code on `main` and the website built from it, <https://doctorlai.github.io/awesome-steem/>. The footer of every page shows the version it was built from, such as `Version: 2026-12-18 (4eb0af0)`. Earlier versions are not maintained.
 
 ## Reporting a vulnerability
 
 Use [GitHub private vulnerability reporting](https://github.com/doctorlai/awesome-steem/security/advisories/new) if the repository has it enabled. If it is unavailable, open an issue that asks for a private reporting channel, without the vulnerability details. Do not post private keys, passwords, or access tokens in issues.
 
-This covers the site generator in `website/`, the GitHub Actions workflows, and the published website. Include the affected commit or page, a minimal reproduction, and the expected behavior. There is no guaranteed response time.
+This covers the site generator in `website/`, the badge script in `scripts/`, the GitHub Actions workflows, the `badges` branch, and the published website. Include the affected commit or page, a minimal reproduction, and the expected behavior. There is no guaranteed response time.
 
-The generator shows raw HTML from README.md as text, and markdown-it does not turn `javascript:` URLs into links, so README text should not be able to run scripts on the website. A way around either is a vulnerability.
+The generator shows raw HTML from README.md as text, and markdown-it does not turn `javascript:` URLs into links, so README text should not be able to run scripts on the website. site.js inserts translations from `website/lang/` and search results as text, never as HTML. A way around any of these is a vulnerability.
+
+Two workflows have write access. [deploy.yml](.github/workflows/deploy.yml) deploys `main` to GitHub Pages, and [badges.yml](.github/workflows/badges.yml) pushes JSON files to the `badges` branch with the workflow's `GITHUB_TOKEN`. The other workflows can only read the repository; [ci.yml](.github/workflows/ci.yml) can also comment on pull requests.
 
 ## Malicious or hijacked links
 

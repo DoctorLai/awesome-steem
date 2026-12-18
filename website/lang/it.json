@@ -1,0 +1,56 @@
+{
+  "name": "Italiano",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Vai al contenuto",
+    "searchLabel": "Cerca in tutte le voci",
+    "searchPlaceholder": {
+      "one": "Cerca in {count} voce",
+      "many": "Cerca in {count} di voci",
+      "other": "Cerca in {count} voci"
+    },
+    "searchMatches": {
+      "one": "{count} risultato.",
+      "many": "{count} di risultati.",
+      "other": "{count} risultati."
+    },
+    "searchShowingFirst": "Sono mostrati i primi {max}.",
+    "searchNoMatches": "Nessuna voce corrisponde a «{query}».",
+    "searchUnavailable": "La ricerca non è disponibile. Sfoglia invece le sezioni.",
+    "darkTheme": "Tema scuro",
+    "language": "Lingua",
+    "sections": "Sezioni",
+    "home": "Home",
+    "stats": "{entries} in {sections}. Premi {key} per cercarle tutte.",
+    "entryCount": {
+      "one": "{count} voce",
+      "many": "{count} di voci",
+      "other": "{count} voci"
+    },
+    "sectionCount": {
+      "one": "{count} sezione",
+      "many": "{count} di sezioni",
+      "other": "{count} sezioni"
+    },
+    "contributing": "Contribuire",
+    "contributingText": "Questo sito viene rigenerato da {readme} a ogni push su {main}. Per aggiungere o correggere una voce, modifica README.md e apri una pull request. Le {guidelines} descrivono il formato delle voci.",
+    "guidelinesLink": "linee guida per i contributi",
+    "onThisPage": "In questa pagina",
+    "viewInReadme": "Visualizza in README.md",
+    "previous": "Precedente",
+    "next": "Successiva",
+    "pagerLabel": "Sezioni precedente e successiva",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "notFound": "Pagina non trovata",
+    "notFoundText": "Non esiste nessuna pagina a questo indirizzo. Queste sono le sezioni di {site}:",
+    "generatedFrom": "Generato da {readme}",
+    "version": "Versione: {version}",
+    "license": "Licenza MIT",
+    "editReadme": "Modifica README.md",
+    "suggestResource": "Suggerisci una risorsa",
+    "contributionGuidelines": "Linee guida per i contributi",
+    "privacy": "Privacy",
+    "changelog": "Registro delle modifiche"
+  }
+}

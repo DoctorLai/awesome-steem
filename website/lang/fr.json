@@ -1,0 +1,56 @@
+{
+  "name": "Français",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Aller au contenu",
+    "searchLabel": "Rechercher dans toutes les entrées",
+    "searchPlaceholder": {
+      "one": "Rechercher dans {count} entrée",
+      "many": "Rechercher dans {count} d’entrées",
+      "other": "Rechercher dans {count} entrées"
+    },
+    "searchMatches": {
+      "one": "{count} résultat.",
+      "many": "{count} de résultats.",
+      "other": "{count} résultats."
+    },
+    "searchShowingFirst": "Affichage des {max} premiers.",
+    "searchNoMatches": "Aucune entrée ne correspond à «\u00a0{query}\u00a0».",
+    "searchUnavailable": "La recherche est indisponible. Parcourez plutôt les sections.",
+    "darkTheme": "Thème sombre",
+    "language": "Langue",
+    "sections": "Sections",
+    "home": "Accueil",
+    "stats": "{entries} dans {sections}. Appuyez sur {key} pour tout rechercher.",
+    "entryCount": {
+      "one": "{count} entrée",
+      "many": "{count} d’entrées",
+      "other": "{count} entrées"
+    },
+    "sectionCount": {
+      "one": "{count} section",
+      "many": "{count} de sections",
+      "other": "{count} sections"
+    },
+    "contributing": "Contribuer",
+    "contributingText": "Ce site est régénéré à partir de {readme} à chaque push sur {main}. Pour ajouter ou corriger une entrée, modifiez README.md et ouvrez une pull request. Les {guidelines} décrivent le format des entrées.",
+    "guidelinesLink": "règles de contribution",
+    "onThisPage": "Sur cette page",
+    "viewInReadme": "Voir dans README.md",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pagerLabel": "Sections précédente et suivante",
+    "copy": "Copier",
+    "copied": "Copié",
+    "notFound": "Page introuvable",
+    "notFoundText": "Aucune page n’existe à cette adresse. Voici les sections de {site}\u00a0:",
+    "generatedFrom": "Généré à partir de {readme}",
+    "version": "Version\u00a0: {version}",
+    "license": "Licence MIT",
+    "editReadme": "Modifier README.md",
+    "suggestResource": "Suggérer une ressource",
+    "contributionGuidelines": "Règles de contribution",
+    "privacy": "Confidentialité",
+    "changelog": "Journal des modifications"
+  }
+}

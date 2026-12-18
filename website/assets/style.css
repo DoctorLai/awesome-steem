@@ -1,4 +1,7 @@
-/* Awesome Steem site styles. Colors come from the Steem logo (#1a5099, #4ba2f2). */
+/* Awesome Steem site styles. Colors come from the Steem logo (#1a5099, #4ba2f2).
+   The dark palette applies when the system prefers dark and the reader has not
+   chosen light, or when the reader chose dark (data-theme on <html>). Links are
+   yellow in the dark palette. */
 
 :root {
   color-scheme: light dark;
@@ -10,6 +13,8 @@
   --accent: #1a5099;
   --accent-hover: #123b73;
   --accent-soft: #e9f1fc;
+  --link: #1a5099;
+  --link-hover: #123b73;
   --card: #ffffff;
   --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 8%);
   --radius: 10px;
@@ -21,8 +26,28 @@
   --header-height: 3.75rem;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e131b;
+  --bg-soft: #161d28;
+  --fg: #e3e8f0;
+  --muted: #9ba6b6;
+  --border: #283243;
+  --accent: #6fb1f5;
+  --accent-hover: #9bc9f8;
+  --accent-soft: #15243a;
+  --link: #ffd43b;
+  --link-hover: #ffe58f;
+  --card: #121923;
+  --shadow: none;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0e131b;
     --bg-soft: #161d28;
     --fg: #e3e8f0;
@@ -31,6 +56,8 @@
     --accent: #6fb1f5;
     --accent-hover: #9bc9f8;
     --accent-soft: #15243a;
+    --link: #ffd43b;
+    --link-hover: #ffe58f;
     --card: #121923;
     --shadow: none;
   }
@@ -61,12 +88,12 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--link);
   text-underline-offset: 0.15em;
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--link-hover);
 }
 
 :focus-visible {
@@ -114,7 +141,7 @@ kbd {
   top: -10rem;
   z-index: 100;
   padding: 0.5rem 1rem;
-  background: var(--accent);
+  background: #1a5099;
   color: #fff;
   border-radius: 6px;
 }
@@ -172,7 +199,53 @@ kbd {
 }
 
 .header-link:hover {
-  color: var(--accent);
+  color: var(--link);
+}
+
+/* Theme switch: the moon switches to dark, the sun back to light. */
+
+.theme-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: auto;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.theme-toggle + .header-link {
+  margin-left: 0;
+}
+
+.theme-toggle[hidden] + .header-link {
+  margin-left: auto;
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle[aria-pressed="true"] .icon-moon,
+.theme-toggle[aria-pressed="false"] .icon-sun {
+  display: none;
 }
 
 /* Search */
@@ -323,7 +396,7 @@ kbd {
 .card-title {
   font-weight: 650;
   font-size: 1.05rem;
-  color: var(--accent);
+  color: var(--link);
 }
 
 .card-text {
@@ -480,6 +553,7 @@ kbd {
 }
 
 .markdown pre {
+  position: relative;
   overflow-x: auto;
   padding: 0.9rem 1rem;
   background: var(--bg-soft);
@@ -491,6 +565,33 @@ kbd {
   padding: 0;
   background: none;
   border: 0;
+}
+
+/* Added by site.js after a code value, such as an RPC node URL, and in code blocks. */
+.copy-button {
+  margin-left: 0.4em;
+  padding: 0.05em 0.5em;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  vertical-align: 0.1em;
+}
+
+.copy-button:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+.markdown pre .copy-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  margin: 0;
 }
 
 .markdown img {
@@ -555,7 +656,24 @@ kbd {
 }
 
 .site-footer a {
-  color: inherit;
+  color: var(--link);
+}
+
+.site-footer .language-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.language-picker select {
+  padding: 0.2rem 0.4rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
 /* Small screens */

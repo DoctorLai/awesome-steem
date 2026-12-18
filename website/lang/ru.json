@@ -1,0 +1,60 @@
+{
+  "name": "Русский",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Перейти к содержимому",
+    "searchLabel": "Поиск по всем записям",
+    "searchPlaceholder": {
+      "one": "Поиск по {count} записи",
+      "few": "Поиск по {count} записям",
+      "many": "Поиск по {count} записям",
+      "other": "Поиск по {count} записи"
+    },
+    "searchMatches": {
+      "one": "Найдена {count} запись.",
+      "few": "Найдено {count} записи.",
+      "many": "Найдено {count} записей.",
+      "other": "Найдено {count} записи."
+    },
+    "searchShowingFirst": "Показаны первые {max}.",
+    "searchNoMatches": "Нет записей, соответствующих «{query}».",
+    "searchUnavailable": "Поиск недоступен. Просмотрите разделы.",
+    "darkTheme": "Тёмная тема",
+    "language": "Язык",
+    "sections": "Разделы",
+    "home": "Главная",
+    "stats": "{entries} в {sections}. Нажмите {key}, чтобы искать по всем.",
+    "entryCount": {
+      "one": "{count} запись",
+      "few": "{count} записи",
+      "many": "{count} записей",
+      "other": "{count} записи"
+    },
+    "sectionCount": {
+      "one": "{count} разделе",
+      "few": "{count} разделах",
+      "many": "{count} разделах",
+      "other": "{count} раздела"
+    },
+    "contributing": "Как помочь",
+    "contributingText": "Сайт заново собирается из {readme} при каждом push в {main}. Чтобы добавить или исправить запись, отредактируйте README.md и откройте pull request. Формат записей описан в {guidelines}.",
+    "guidelinesLink": "правилах участия",
+    "onThisPage": "На этой странице",
+    "viewInReadme": "Открыть в README.md",
+    "previous": "Назад",
+    "next": "Далее",
+    "pagerLabel": "Предыдущий и следующий разделы",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "notFound": "Страница не найдена",
+    "notFoundText": "По этому адресу нет страницы. Вот разделы {site}:",
+    "generatedFrom": "Создано из {readme}",
+    "version": "Версия: {version}",
+    "license": "Лицензия MIT",
+    "editReadme": "Редактировать README.md",
+    "suggestResource": "Предложить ресурс",
+    "contributionGuidelines": "Правила участия",
+    "privacy": "Конфиденциальность",
+    "changelog": "Список изменений"
+  }
+}

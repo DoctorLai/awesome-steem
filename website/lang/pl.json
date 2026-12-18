@@ -1,0 +1,60 @@
+{
+  "name": "Polski",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Przejdź do treści",
+    "searchLabel": "Szukaj we wszystkich wpisach",
+    "searchPlaceholder": {
+      "one": "Szukaj w {count} wpisie",
+      "few": "Szukaj w {count} wpisach",
+      "many": "Szukaj w {count} wpisach",
+      "other": "Szukaj w {count} wpisu"
+    },
+    "searchMatches": {
+      "one": "{count} wynik.",
+      "few": "{count} wyniki.",
+      "many": "{count} wyników.",
+      "other": "{count} wyniku."
+    },
+    "searchShowingFirst": "Wyświetlono pierwsze {max}.",
+    "searchNoMatches": "Żaden wpis nie pasuje do „{query}”.",
+    "searchUnavailable": "Wyszukiwanie jest niedostępne. Przeglądaj sekcje.",
+    "darkTheme": "Ciemny motyw",
+    "language": "Język",
+    "sections": "Sekcje",
+    "home": "Strona główna",
+    "stats": "{entries} w {sections}. Naciśnij {key}, aby przeszukać wszystkie.",
+    "entryCount": {
+      "one": "{count} wpis",
+      "few": "{count} wpisy",
+      "many": "{count} wpisów",
+      "other": "{count} wpisu"
+    },
+    "sectionCount": {
+      "one": "{count} sekcji",
+      "few": "{count} sekcjach",
+      "many": "{count} sekcjach",
+      "other": "{count} sekcji"
+    },
+    "contributing": "Jak pomóc",
+    "contributingText": "Ta strona jest generowana na nowo z {readme} przy każdym pushu do {main}. Aby dodać lub poprawić wpis, edytuj README.md i otwórz pull request. Format wpisów opisują {guidelines}.",
+    "guidelinesLink": "zasady współtworzenia",
+    "onThisPage": "Na tej stronie",
+    "viewInReadme": "Zobacz w README.md",
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "pagerLabel": "Poprzednia i następna sekcja",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "notFound": "Nie znaleziono strony",
+    "notFoundText": "Pod tym adresem nie ma strony. Oto sekcje {site}:",
+    "generatedFrom": "Wygenerowano z {readme}",
+    "version": "Wersja: {version}",
+    "license": "Licencja MIT",
+    "editReadme": "Edytuj README.md",
+    "suggestResource": "Zaproponuj zasób",
+    "contributionGuidelines": "Zasady współtworzenia",
+    "privacy": "Prywatność",
+    "changelog": "Dziennik zmian"
+  }
+}

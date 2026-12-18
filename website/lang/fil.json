@@ -1,0 +1,52 @@
+{
+  "name": "Filipino",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Lumaktaw sa nilalaman",
+    "searchLabel": "Hanapin sa lahat ng item",
+    "searchPlaceholder": {
+      "one": "Hanapin sa {count} item",
+      "other": "Hanapin sa {count} item"
+    },
+    "searchMatches": {
+      "one": "{count} resulta.",
+      "other": "{count} resulta."
+    },
+    "searchShowingFirst": "Ipinapakita ang unang {max}.",
+    "searchNoMatches": "Walang item na tumutugma sa “{query}”.",
+    "searchUnavailable": "Hindi available ang paghahanap. Tingnan na lang ang mga seksyon.",
+    "darkTheme": "Madilim na tema",
+    "language": "Wika",
+    "sections": "Mga seksyon",
+    "home": "Home",
+    "stats": "{entries} sa {sections}. Pindutin ang {key} para hanapin ang lahat.",
+    "entryCount": {
+      "one": "{count} item",
+      "other": "{count} item"
+    },
+    "sectionCount": {
+      "one": "{count} seksyon",
+      "other": "{count} seksyon"
+    },
+    "contributing": "Pag-ambag",
+    "contributingText": "Binubuo muli ang site na ito mula sa {readme} sa bawat push sa {main}. Para magdagdag o mag-ayos ng item, i-edit ang README.md at magbukas ng pull request. Inilalarawan ng {guidelines} ang format ng mga item.",
+    "guidelinesLink": "mga alituntunin sa pag-ambag",
+    "onThisPage": "Sa pahinang ito",
+    "viewInReadme": "Tingnan sa README.md",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "pagerLabel": "Nakaraan at susunod na seksyon",
+    "copy": "Kopyahin",
+    "copied": "Nakopya",
+    "notFound": "Hindi nakita ang pahina",
+    "notFoundText": "Walang pahina sa address na ito. Ito ang mga seksyon ng {site}:",
+    "generatedFrom": "Binuo mula sa {readme}",
+    "version": "Bersyon: {version}",
+    "license": "MIT License",
+    "editReadme": "I-edit ang README.md",
+    "suggestResource": "Magmungkahi ng resource",
+    "contributionGuidelines": "Mga alituntunin sa pag-ambag",
+    "privacy": "Privacy",
+    "changelog": "Talaan ng mga pagbabago"
+  }
+}

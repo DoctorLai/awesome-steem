@@ -32,4 +32,11 @@ export default [
       eqeqeq: "error",
     },
   },
+  {
+    // Runs website/assets/site.js in jsdom.
+    files: ["tests/site.test.mjs"],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
 ];

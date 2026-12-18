@@ -41,6 +41,16 @@ Each `##` section of README.md is one page of the website. A section starts like
 - When you add, rename, or reorder a `##` section, update the list under `## Contents`. `npm run toc` does it for you.
 - The website shows raw HTML as plain text, so use Markdown.
 
+## Translate the website
+
+The interface of the website, such as the search box, the buttons, and the footer, is translated in [website/lang/](website/lang/), one file per language, such as `de.json` or `zh-TW.json`. The list itself stays in English. The website uses the reader's browser language, and the footer has a menu to change it.
+
+- [en.json](website/lang/en.json) is the source. Every other file has the same message keys, and each message has the same `{placeholders}`, such as `{readme}` or `{query}`.
+- `name` is the name of the language in that language, shown in the menu. `dir` is `rtl` for Arabic, Persian, and Urdu, and `ltr` for the others.
+- A message with a number has one form for each plural category of the language: `one` and `other` for German; `one`, `few`, `many`, and `other` for Russian; only `other` for Chinese. A form may leave out `{count}`, as Arabic does for one and two.
+- Some messages are parts of one sentence. `sectionCount` fills `{sections}` in `stats`, "124 entries in 19 sections", so languages with grammatical case use the case that sentence needs, such as the dative `Abschnitten` in German.
+- To add a language, copy en.json to `<code>.json`, where `<code>` is a BCP 47 tag such as `sv` or `pt-BR`, and translate the messages. `npm test` and `npm run build` name any missing message, wrong placeholder, or wrong set of plural forms.
+
 ## Develop the website
 
 You need Node.js 22.13 or newer. [website/build.mjs](website/build.mjs) builds the site with [markdown-it](https://github.com/markdown-it/markdown-it), its only runtime dependency; the others are development tools.
@@ -48,19 +58,36 @@ You need Node.js 22.13 or newer. [website/build.mjs](website/build.mjs) builds t
 ```bash
 npm ci                 # install dependencies
 npm run check          # every check below, as CI runs them
+npm run ci             # a clean install from package-lock.json, then npm run check
 npm run format         # format code and docs with Prettier
 npm run lint           # lint the JavaScript with ESLint
+npm run lint:fix       # fix the problems ESLint can fix
 npm test               # run the tests with Vitest
+npm run test:watch     # rerun the tests when a file changes
 npm run coverage       # run the tests with coverage; fails below 80%
 npm run check:readme   # validate README.md, write nothing
 npm run build          # write the site to _site/
 npm start              # build, then serve _site/ at http://localhost:8000/
 npm run toc            # regenerate the list under ## Contents in README.md
+npm run clean          # delete _site/ and coverage/
 ```
 
-Prettier skips README.md, which is often edited in the GitHub web editor; `npm run check:readme` validates it instead. The build fails when a section has no page marker or description, when a link points to a missing anchor or file, or when the generated site has a broken internal link.
+Prettier skips README.md, which is often edited in the GitHub web editor; `npm run check:readme` validates it instead. The build fails when a section has no page marker or description, when a link points to a missing anchor or file, when a translation does not match en.json, or when the generated site has a broken internal link.
 
-[pages.yml](.github/workflows/pages.yml) runs `npm run format:check`, `npm run lint`, `npm run coverage`, `npm run check:readme`, and `npm run build` on every pull request, posts the coverage report as a comment on pull requests from branches of this repository, and deploys `main` to GitHub Pages. [links.yml](.github/workflows/links.yml) checks every external link in README.md once a week.
+The tests cover the generator, the translations, the badge script, and [website/assets/site.js](website/assets/site.js), the script of the pages, which they run in [jsdom](https://github.com/jsdom/jsdom). Coverage counts all of them.
+
+The footer of every page shows the version it was built from: the commit date in UTC and the short commit hash, such as `Version: 2026-12-18 (4eb0af0)`. Set `SOURCE_DATE_EPOCH`, in seconds, to build with another date.
+
+site.js saves the reader's theme and language in `localStorage`, under keys that start with `awesome-steem:`, such as `awesome-steem:theme`. Use the same prefix for any new key, and list it in [PRIVACY.md](PRIVACY.md).
+
+[website/config.json](website/config.json) turns Google Analytics and Google AdSense on or off for every page: set `enabled` to `false` to leave a script out. `adsense.client` is the AdSense publisher ID, `ca-pub-` followed by 16 digits; the build rejects any other value. The 404 page never loads AdSense, because AdSense does not allow ads on pages without content. Update [PRIVACY.md](PRIVACY.md) when you change this file.
+
+## Workflows
+
+- [ci.yml](.github/workflows/ci.yml) runs `npm run format:check`, `npm run lint`, `npm run coverage`, `npm run check:readme`, and `npm run build` on every pull request and push to `main`. On pull requests from branches of this repository, it posts the coverage report as a comment.
+- [deploy.yml](.github/workflows/deploy.yml) tests and builds `main`, then deploys it to GitHub Pages.
+- [badges.yml](.github/workflows/badges.yml) runs [scripts/badges.mjs](scripts/badges.mjs) on every push to `main` and weekly. It commits the JavaScript share of the code and the entry count, as [shields.io endpoint](https://shields.io/badges/endpoint-badge) files, to the `badges` branch, because `main` is protected.
+- [links.yml](.github/workflows/links.yml) checks every external link in README.md once a week.
 
 ## License
 

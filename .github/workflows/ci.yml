@@ -1,7 +1,7 @@
-# Tests the site generator, builds the website from README.md, and deploys it
-# to GitHub Pages. Pull requests run every check but do not deploy.
-# Repository setting: Settings > Pages > Source = GitHub Actions.
-name: Pages
+# Lints and tests the site generator, checks README.md, and builds the website
+# on every pull request and push to main. Pull requests from branches of this
+# repository get the test coverage as a comment. deploy.yml publishes main.
+name: CI
 
 on:
   push:
@@ -12,10 +12,10 @@ on:
 permissions:
   contents: read
 
-# One run per branch or pull request. Deployments from main queue instead of
-# being cancelled; superseded pull request runs are cancelled.
+# One run per branch or pull request; a new push to a pull request cancels the
+# run for the previous push.
 concurrency:
-  group: pages-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -47,7 +47,8 @@ jobs:
           # the job summary only.
           comment-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]' && 'pr' || 'none' }}
 
-  # Content checks that do not block a deployment, such as a stale table of contents.
+  # README.md content checks, such as a stale table of contents. The build only
+  # warns about these, so they do not stop deploy.yml.
   check-readme:
     name: Check README.md
     runs-on: ubuntu-latest
@@ -67,9 +68,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,33 +77,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Configure Pages
-        id: pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # Fails on a README.md or translation error, or a broken internal link.
       - name: Build the site
-        # On pull requests BASE_URL is empty and build.mjs uses its default.
-        run: npm run build -- --out _site --base-url="$BASE_URL"
-        env:
-          BASE_URL: ${{ steps.pages.outputs.base_url }}
-      - name: Upload the Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: _site
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [test, build]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        run: npm run build

@@ -1,0 +1,41 @@
+name: Report a website problem
+description: Something on https://doctorlai.github.io/awesome-steem/ does not work or looks wrong, including a wrong translation.
+title: "Website: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: For a dead or wrong entry in the list, use the "Report a broken or wrong entry" form instead.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page.
+      placeholder: https://doctorlai.github.io/awesome-steem/rpc_nodes/
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Search
+        - Interface language or translation
+        - Light or dark theme
+        - Copy buttons
+        - Layout or styling
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw. For a translation, include the language and the better wording.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: Firefox 146 on Windows 11

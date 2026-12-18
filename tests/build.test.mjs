@@ -3,25 +3,30 @@ import assert from "node:assert/strict";
 import {
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { join, sep } from "node:path";
-import { afterAll, beforeAll, describe, test } from "vitest";
+import { afterAll, beforeAll, describe, test, vi } from "vitest";
 
 import {
   BuildError,
   DEFAULT_BASE_URL,
+  LANG_DIR,
   LEGACY_ANCHORS,
   README,
   Slugger,
   UsageError,
   buildSite,
+  buildVersion,
   checkOutput,
   checkToc,
   githubAnchor,
   legacyRedirects,
+  loadConfig,
+  sitemap,
   writeSite,
   writeToc,
 } from "../website/build.mjs";
@@ -213,6 +218,7 @@ describe("output", () => {
       '<a href="#missing">x</a>',
       '<a href="/elsewhere/">x</a>',
       '<img src="../assets/gone.png" alt="">',
+      '<option data-src="../lang/xx.json?v=1">x</option>',
     ].join("");
     writeFileSync(
       page,
@@ -232,8 +238,136 @@ describe("output", () => {
       `beta${sep}index.html: #missing -> no element with id "missing"`,
       `beta${sep}index.html: /elsewhere/ -> absolute path outside /awesome-steem/`,
       `beta${sep}index.html: ../assets/gone.png -> assets${sep}gone.png does not exist`,
+      `beta${sep}index.html: ../lang/xx.json?v=1 -> lang${sep}xx.json does not exist`,
       "search.json: gone/ -> gone does not exist",
     ]);
+  });
+
+  test("the footer shows the version: commit date and short hash", () => {
+    const sha = "0123456789abcdef0123456789abcdef01234567";
+    const out = join(repoRoot, "versioned");
+    writeSite(build(), out, DEFAULT_BASE_URL, {
+      commit: sha,
+      date: "2026-12-18",
+    });
+    const page = readFileSync(join(out, "alpha", "index.html"), "utf8");
+    assert.ok(
+      page.includes(
+        `Version: <span data-slot="version">2026-12-18 (<a href="https://github.com/doctorlai/awesome-steem/commit/${sha}"><code>0123456</code></a>)</span>`,
+      ),
+    );
+    writeSite(build(), out, DEFAULT_BASE_URL, { date: "2026-12-18" });
+    const home = readFileSync(join(out, "index.html"), "utf8");
+    assert.ok(
+      home.includes('Version: <span data-slot="version">2026-12-18</span>'),
+    );
+  });
+
+  test("the sitemap lists the home page and every page", () => {
+    const xml = sitemap(build(), "https://example.com/list/", "2026-12-18");
+    assert.deepEqual(
+      [...xml.matchAll(/<loc>([^<]*)<\/loc><lastmod>2026-12-18</g)].map(
+        (m) => m[1],
+      ),
+      [
+        "https://example.com/list/",
+        "https://example.com/list/alpha/",
+        "https://example.com/list/beta/",
+      ],
+    );
+  });
+});
+
+describe("third-party scripts", () => {
+  // Test values, so that turning a script off in website/config.json does not
+  // fail the tests.
+  const config = {
+    analyticsScript: "https://example.com/ga.js",
+    adsenseClient: "ca-pub-1234567890123456",
+  };
+  const analytics = '<script async src="https://example.com/ga.js"></script>';
+  const adsense =
+    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" crossorigin="anonymous"></script>';
+
+  test("website/config.json is valid", () => {
+    assert.doesNotThrow(() => loadConfig());
+  });
+
+  test("pages load them, except AdSense on the 404 page", () => {
+    const out = join(repoRoot, "third-party");
+    writeSite(build(), out, DEFAULT_BASE_URL, { config });
+    const page = readFileSync(join(out, "alpha", "index.html"), "utf8");
+    const notFound = readFileSync(join(out, "404.html"), "utf8");
+    assert.ok(page.includes(analytics) && page.includes(adsense));
+    assert.ok(notFound.includes(analytics));
+    assert.ok(!notFound.includes("adsbygoogle"));
+
+    const off = { analyticsScript: null, adsenseClient: null };
+    writeSite(build(), out, DEFAULT_BASE_URL, { config: off });
+    const home = readFileSync(join(out, "index.html"), "utf8");
+    assert.ok(!home.includes("ga.js") && !home.includes("adsbygoogle"));
+  });
+
+  test("a bad config file is rejected with the reason", () => {
+    const path = join(repoRoot, "config.json");
+    const off = { enabled: false };
+    const cases = [
+      ["{", /cannot read/],
+      [{ adsense: off }, /must be true or false/],
+      [
+        {
+          googleAnalytics: { enabled: true, script: "http://x/ga.js" },
+          adsense: off,
+        },
+        /"googleAnalytics.script" must be an https URL/,
+      ],
+      [
+        { googleAnalytics: off, adsense: { enabled: true, client: "pub-123" } },
+        /"adsense.client" must be a publisher ID/,
+      ],
+    ];
+    for (const [content, reason] of cases) {
+      writeFileSync(
+        path,
+        typeof content === "string" ? content : JSON.stringify(content),
+      );
+      assert.throws(
+        () => loadConfig(path),
+        (error) => error instanceof UsageError && reason.test(error.message),
+        String(reason),
+      );
+    }
+    writeFileSync(path, JSON.stringify({ googleAnalytics: off, adsense: off }));
+    assert.deepEqual(loadConfig(path), {
+      analyticsScript: null,
+      adsenseClient: null,
+    });
+  });
+});
+
+describe("version", () => {
+  test("comes from $GITHUB_SHA and $SOURCE_DATE_EPOCH", () => {
+    vi.stubEnv("GITHUB_SHA", "abc");
+    vi.stubEnv("SOURCE_DATE_EPOCH", "1797552000");
+    try {
+      assert.deepEqual(buildVersion(), { commit: "abc", date: "2026-12-18" });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  test("falls back to git, then to today", () => {
+    vi.stubEnv("GITHUB_SHA", "");
+    vi.stubEnv("SOURCE_DATE_EPOCH", "");
+    try {
+      const { commit, date } = buildVersion();
+      assert.match(commit, /^[0-9a-f]{40}$/);
+      assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+      vi.stubEnv("SOURCE_DATE_EPOCH", "not a number");
+      assert.equal(buildVersion().date, new Date().toISOString().slice(0, 10));
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
 
@@ -261,5 +395,39 @@ describe("README.md", () => {
     }
     assert.equal(redirects["tools--utilities"], "tools/");
     assert.equal(redirects["swap-tools"], "defi/#swap-tools");
+  });
+
+  test("every interface message is in en.json and used", () => {
+    const out = join(repoRoot, "_site");
+    writeSite(site, out, DEFAULT_BASE_URL);
+    const { messages } = JSON.parse(
+      readFileSync(join(LANG_DIR, "en.json"), "utf8"),
+    );
+    const used = new Set();
+    const pages = readdirSync(out, { recursive: true }).filter((path) =>
+      path.endsWith(".html"),
+    );
+    for (const page of pages) {
+      const html = readFileSync(join(out, page), "utf8");
+      for (const [, key] of html.matchAll(
+        /data-i18n(?:-[a-z-]+)?="([^"]+)"/g,
+      )) {
+        assert.ok(Object.hasOwn(messages, key), `${page}: ${key}`);
+        used.add(key);
+      }
+    }
+    // site.js builds the search status and copy buttons from these messages.
+    const script = readFileSync(
+      join(LANG_DIR, "..", "assets", "site.js"),
+      "utf8",
+    );
+    for (const [, key] of script.matchAll(/\bt\("(\w+)"/g)) {
+      assert.ok(Object.hasOwn(messages, key), `site.js: ${key}`);
+      used.add(key);
+    }
+    assert.deepEqual(
+      Object.keys(messages).filter((key) => !used.has(key)),
+      [],
+    );
   });
 });

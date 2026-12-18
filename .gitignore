@@ -2,5 +2,11 @@ _site/
 coverage/
 node_modules/
 *.log
+*.tgz
+.eslintcache
+.env
+.env.*
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/

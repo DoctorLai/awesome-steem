@@ -1,0 +1,68 @@
+{
+  "name": "العربية",
+  "dir": "rtl",
+  "messages": {
+    "skipLink": "انتقل إلى المحتوى",
+    "searchLabel": "ابحث في كل العناصر",
+    "searchPlaceholder": {
+      "zero": "ابحث في {count} عنصر",
+      "one": "ابحث في عنصر واحد",
+      "two": "ابحث في عنصرين",
+      "few": "ابحث في {count} عناصر",
+      "many": "ابحث في {count} عنصرًا",
+      "other": "ابحث في {count} عنصر"
+    },
+    "searchMatches": {
+      "zero": "لا توجد نتائج.",
+      "one": "نتيجة واحدة.",
+      "two": "نتيجتان.",
+      "few": "{count} نتائج.",
+      "many": "{count} نتيجة.",
+      "other": "{count} نتيجة."
+    },
+    "searchShowingFirst": "تُعرض أول {max} نتيجة.",
+    "searchNoMatches": "لا توجد عناصر تطابق «{query}».",
+    "searchUnavailable": "البحث غير متاح. تصفّح الأقسام بدلًا من ذلك.",
+    "darkTheme": "المظهر الداكن",
+    "language": "اللغة",
+    "sections": "الأقسام",
+    "home": "الرئيسية",
+    "stats": "{entries} في {sections}. اضغط {key} للبحث فيها كلها.",
+    "entryCount": {
+      "zero": "{count} عنصر",
+      "one": "عنصر واحد",
+      "two": "عنصران",
+      "few": "{count} عناصر",
+      "many": "{count} عنصرًا",
+      "other": "{count} عنصر"
+    },
+    "sectionCount": {
+      "zero": "{count} قسم",
+      "one": "قسم واحد",
+      "two": "قسمين",
+      "few": "{count} أقسام",
+      "many": "{count} قسمًا",
+      "other": "{count} قسم"
+    },
+    "contributing": "المساهمة",
+    "contributingText": "يُعاد إنشاء هذا الموقع من {readme} عند كل push إلى {main}. لإضافة عنصر أو تصحيحه، عدّل README.md وافتح pull request. تشرح {guidelines} صيغة العناصر.",
+    "guidelinesLink": "إرشادات المساهمة",
+    "onThisPage": "في هذه الصفحة",
+    "viewInReadme": "اعرضه في README.md",
+    "previous": "السابق",
+    "next": "التالي",
+    "pagerLabel": "القسمان السابق والتالي",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "notFound": "الصفحة غير موجودة",
+    "notFoundText": "لا توجد صفحة بهذا العنوان. هذه أقسام {site}:",
+    "generatedFrom": "أُنشئ من {readme}",
+    "version": "الإصدار: {version}",
+    "license": "رخصة MIT",
+    "editReadme": "تعديل README.md",
+    "suggestResource": "اقترح موردًا",
+    "contributionGuidelines": "إرشادات المساهمة",
+    "privacy": "الخصوصية",
+    "changelog": "سجل التغييرات"
+  }
+}

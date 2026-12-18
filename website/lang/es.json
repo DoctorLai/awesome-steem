@@ -1,0 +1,56 @@
+{
+  "name": "Español",
+  "dir": "ltr",
+  "messages": {
+    "skipLink": "Saltar al contenido",
+    "searchLabel": "Buscar en todas las entradas",
+    "searchPlaceholder": {
+      "one": "Buscar en {count} entrada",
+      "many": "Buscar en {count} de entradas",
+      "other": "Buscar en {count} entradas"
+    },
+    "searchMatches": {
+      "one": "{count} resultado.",
+      "many": "{count} de resultados.",
+      "other": "{count} resultados."
+    },
+    "searchShowingFirst": "Se muestran los primeros {max}.",
+    "searchNoMatches": "Ninguna entrada coincide con «{query}».",
+    "searchUnavailable": "La búsqueda no está disponible. Explora las secciones.",
+    "darkTheme": "Tema oscuro",
+    "language": "Idioma",
+    "sections": "Secciones",
+    "home": "Inicio",
+    "stats": "{entries} en {sections}. Pulsa {key} para buscar en todas.",
+    "entryCount": {
+      "one": "{count} entrada",
+      "many": "{count} de entradas",
+      "other": "{count} entradas"
+    },
+    "sectionCount": {
+      "one": "{count} sección",
+      "many": "{count} de secciones",
+      "other": "{count} secciones"
+    },
+    "contributing": "Cómo contribuir",
+    "contributingText": "Este sitio se vuelve a generar a partir de {readme} con cada push a {main}. Para añadir o corregir una entrada, edita README.md y abre un pull request. Las {guidelines} describen el formato de las entradas.",
+    "guidelinesLink": "pautas de contribución",
+    "onThisPage": "En esta página",
+    "viewInReadme": "Ver en README.md",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pagerLabel": "Secciones anterior y siguiente",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "notFound": "Página no encontrada",
+    "notFoundText": "No hay ninguna página en esta dirección. Estas son las secciones de {site}:",
+    "generatedFrom": "Generado a partir de {readme}",
+    "version": "Versión: {version}",
+    "license": "Licencia MIT",
+    "editReadme": "Editar README.md",
+    "suggestResource": "Sugerir un recurso",
+    "contributionGuidelines": "Pautas de contribución",
+    "privacy": "Privacidad",
+    "changelog": "Registro de cambios"
+  }
+}
