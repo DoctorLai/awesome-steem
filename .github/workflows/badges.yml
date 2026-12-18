@@ -1,0 +1,62 @@
+# Updates the JavaScript share and entry count badges in README.md. main is
+# protected, so the badge data goes to the badges branch, which holds only
+# these JSON files. shields.io reads them from raw.githubusercontent.com.
+name: Badges
+
+on:
+  push:
+    branches: [main]
+  # GitHub recomputes the language statistics some time after a push.
+  schedule:
+    - cron: "41 5 * * 1" # Mondays, 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: badges
+  cancel-in-progress: false
+
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # pushes to the badges branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Read the language statistics
+        run: gh api "repos/$GITHUB_REPOSITORY/languages" > "$RUNNER_TEMP/languages.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Write the badge files
+        run: node scripts/badges.mjs --languages "$RUNNER_TEMP/languages.json" --out "$RUNNER_TEMP/badges"
+      - name: Commit them to the badges branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          branch="$RUNNER_TEMP/badges-branch"
+          if ! git clone --quiet --depth 1 --branch badges "$remote" "$branch"; then
+            echo "Creating the badges branch."
+            git init --quiet --initial-branch badges "$branch"
+          fi
+          cp "$RUNNER_TEMP"/badges/*.json "$branch"/
+          cd "$branch"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The badges are up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet --message "Update badges for ${GITHUB_SHA::7}"
+          git push --quiet "$remote" HEAD:badges

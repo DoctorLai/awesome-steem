@@ -5,11 +5,11 @@ export default defineConfig({
     include: ["tests/**/*.test.mjs"],
     coverage: {
       provider: "v8",
-      // The site generator. website/assets/ runs in the browser, not in Node.
-      include: ["website/*.mjs"],
+      // The site generator, the page script (tested in jsdom), and the badge script.
+      include: ["website/*.mjs", "website/assets/*.js", "scripts/*.mjs"],
       reporter: ["text", "json-summary", "json"],
       reportOnFailure: true,
-      // .github/workflows/pages.yml reads these numbers for the pull request comment.
+      // .github/workflows/ci.yml reads these numbers for the pull request comment.
       thresholds: {
         lines: 80,
         branches: 80,
