@@ -279,21 +279,23 @@ describe("output", () => {
 });
 
 describe("third-party scripts", () => {
-  const analytics =
-    '<script async src="https://doctorlai.github.io/ga.js"></script>';
+  // Test values, so that turning a script off in website/config.json does not
+  // fail the tests.
+  const config = {
+    analyticsScript: "https://example.com/ga.js",
+    adsenseClient: "ca-pub-1234567890123456",
+  };
+  const analytics = '<script async src="https://example.com/ga.js"></script>';
   const adsense =
-    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5311181282559050" crossorigin="anonymous"></script>';
+    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" crossorigin="anonymous"></script>';
 
-  test("website/config.json turns on Google Analytics and AdSense", () => {
-    assert.deepEqual(loadConfig(), {
-      analyticsScript: "https://doctorlai.github.io/ga.js",
-      adsenseClient: "ca-pub-5311181282559050",
-    });
+  test("website/config.json is valid", () => {
+    assert.doesNotThrow(() => loadConfig());
   });
 
   test("pages load them, except AdSense on the 404 page", () => {
     const out = join(repoRoot, "third-party");
-    writeSite(build(), out, DEFAULT_BASE_URL);
+    writeSite(build(), out, DEFAULT_BASE_URL, { config });
     const page = readFileSync(join(out, "alpha", "index.html"), "utf8");
     const notFound = readFileSync(join(out, "404.html"), "utf8");
     assert.ok(page.includes(analytics) && page.includes(adsense));
