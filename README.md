@@ -22,7 +22,7 @@
 [![Node.js](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fawesome-steem%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=nodedotjs&logoColor=white&color=339933)](package.json)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://prettier.io)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Privacy: no tracking](https://img.shields.io/badge/privacy-no%20tracking-brightgreen)](PRIVACY.md)
+[![Privacy policy](https://img.shields.io/badge/privacy-policy-blue)](PRIVACY.md)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/awesome-steem)
 
 <p align="center">

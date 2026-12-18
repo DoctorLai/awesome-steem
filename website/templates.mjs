@@ -108,7 +108,7 @@ const THEME_ICONS = safe(
     '<path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
 );
 
-function layout(context, { title, body }) {
+function layout(context, { title, body, ads = true }) {
   const {
     site,
     repo,
@@ -119,6 +119,7 @@ function layout(context, { title, body }) {
     canonical,
     description,
     i18n,
+    config,
   } = context;
   const { t } = i18n;
   const github = `https://github.com/${repo}`;
@@ -128,6 +129,16 @@ function layout(context, { title, body }) {
 `
     : html`  <meta name="robots" content="noindex">
 `;
+  // Third-party scripts from website/config.json; PRIVACY.md describes them.
+  const analytics = config.analyticsScript
+    ? html`  <script async src="${config.analyticsScript}"></script>
+`
+    : "";
+  const adsense =
+    ads && config.adsenseClient
+      ? html`  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.adsenseClient}" crossorigin="anonymous"></script>
+`
+      : "";
   const commitLink = version.commit
     ? html` (<a href="${github}/commit/${version.commit}"><code>${version.commit.slice(0, 7)}</code></a>)`
     : "";
@@ -163,7 +174,7 @@ ${indexing}  <meta property="og:type" content="website">
   <link rel="icon" href="${root}assets/${assets["favicon.svg"]}" type="image/svg+xml">
   <link rel="stylesheet" href="${root}assets/${assets["style.css"]}">
   <script src="${root}assets/${assets["site.js"]}" defer></script>
-</head>
+${analytics}${adsense}</head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">${t("skipLink")}</a>
   <header class="site-header">
@@ -354,5 +365,10 @@ export function renderNotFound(context) {
 ${cards}    </ul>
   </main>
 `;
-  return layout(context, { title: `${t("notFound")} · ${site.title}`, body });
+  // AdSense does not allow ads on screens without publisher content, such as error pages.
+  return layout(context, {
+    title: `${t("notFound")} · ${site.title}`,
+    body,
+    ads: false,
+  });
 }

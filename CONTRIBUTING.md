@@ -80,6 +80,8 @@ The footer of every page shows the version it was built from: the commit date in
 
 site.js saves the reader's theme and language in `localStorage`, under keys that start with `awesome-steem:`, such as `awesome-steem:theme`. Use the same prefix for any new key, and list it in [PRIVACY.md](PRIVACY.md).
 
+[website/config.json](website/config.json) turns Google Analytics and Google AdSense on or off for every page: set `enabled` to `false` to leave a script out. `adsense.client` is the AdSense publisher ID, `ca-pub-` followed by 16 digits; the build rejects any other value. The 404 page never loads AdSense, because AdSense does not allow ads on pages without content. Update [PRIVACY.md](PRIVACY.md) when you change this file.
+
 ## Workflows
 
 - [ci.yml](.github/workflows/ci.yml) runs `npm run format:check`, `npm run lint`, `npm run coverage`, `npm run check:readme`, and `npm run build` on every pull request and push to `main`. On pull requests from branches of this repository, it posts the coverage report as a comment.

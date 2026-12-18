@@ -55,6 +55,8 @@ const WEBSITE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = dirname(WEBSITE);
 export const README = join(ROOT, "README.md");
 export const LANG_DIR = join(WEBSITE, "lang");
+// Turns Google Analytics and Google AdSense on or off; see loadConfig().
+export const CONFIG = join(WEBSITE, "config.json");
 export const DEFAULT_BASE_URL = "https://doctorlai.github.io/awesome-steem/";
 export const DEFAULT_REPO = "doctorlai/awesome-steem";
 const DEFAULT_OUT = join(ROOT, "_site");
@@ -777,6 +779,48 @@ function writeLanguages(languages, outDir) {
 }
 
 /**
+ * Reads website/config.json and returns the third-party scripts the pages
+ * load: {analyticsScript, adsenseClient}, each null when turned off.
+ *
+ *   "googleAnalytics": {"enabled": true, "script": "https://doctorlai.github.io/ga.js"}
+ *   "adsense": {"enabled": true, "client": "ca-pub-5311181282559050"}
+ */
+export function loadConfig(path = CONFIG) {
+  const fail = (message) => {
+    throw new UsageError(
+      `${relative(process.cwd(), path) || path}: ${message}`,
+    );
+  };
+  let config;
+  try {
+    config = JSON.parse(readFileSync(path, "utf8"));
+  } catch (error) {
+    fail(`cannot read: ${error.message}`);
+  }
+  const { googleAnalytics: analytics, adsense } = config ?? {};
+  if (
+    typeof analytics?.enabled !== "boolean" ||
+    typeof adsense?.enabled !== "boolean"
+  ) {
+    fail(
+      '"googleAnalytics.enabled" and "adsense.enabled" must be true or false',
+    );
+  }
+  if (analytics.enabled && !/^https:\/\/\S+$/.test(analytics.script ?? "")) {
+    fail('"googleAnalytics.script" must be an https URL');
+  }
+  if (adsense.enabled && !/^ca-pub-\d{16}$/.test(adsense.client ?? "")) {
+    fail(
+      '"adsense.client" must be a publisher ID such as ca-pub-1234567890123456',
+    );
+  }
+  return {
+    analyticsScript: analytics.enabled ? analytics.script : null,
+    adsenseClient: adsense.enabled ? adsense.client : null,
+  };
+}
+
+/**
  * Writes the HTML pages, assets, language files, search index, and sitemap
  * into outDir. `commit` and `date` (YYYY-MM-DD) are the version in the footer.
  */
@@ -789,6 +833,7 @@ export function writeSite(
     commit = null,
     date = today(),
     languages = loadLanguages(LANG_DIR),
+    config = loadConfig(),
   } = {},
 ) {
   const english = languages.find((language) => language.code === "en");
@@ -817,6 +862,7 @@ export function writeSite(
     version: { commit, date },
     assets,
     i18n,
+    config,
   };
   write(
     join(outDir, "index.html"),

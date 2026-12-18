@@ -25,6 +25,7 @@ import {
   checkToc,
   githubAnchor,
   legacyRedirects,
+  loadConfig,
   sitemap,
   writeSite,
   writeToc,
@@ -274,6 +275,71 @@ describe("output", () => {
         "https://example.com/list/beta/",
       ],
     );
+  });
+});
+
+describe("third-party scripts", () => {
+  const analytics =
+    '<script async src="https://doctorlai.github.io/ga.js"></script>';
+  const adsense =
+    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5311181282559050" crossorigin="anonymous"></script>';
+
+  test("website/config.json turns on Google Analytics and AdSense", () => {
+    assert.deepEqual(loadConfig(), {
+      analyticsScript: "https://doctorlai.github.io/ga.js",
+      adsenseClient: "ca-pub-5311181282559050",
+    });
+  });
+
+  test("pages load them, except AdSense on the 404 page", () => {
+    const out = join(repoRoot, "third-party");
+    writeSite(build(), out, DEFAULT_BASE_URL);
+    const page = readFileSync(join(out, "alpha", "index.html"), "utf8");
+    const notFound = readFileSync(join(out, "404.html"), "utf8");
+    assert.ok(page.includes(analytics) && page.includes(adsense));
+    assert.ok(notFound.includes(analytics));
+    assert.ok(!notFound.includes("adsbygoogle"));
+
+    const off = { analyticsScript: null, adsenseClient: null };
+    writeSite(build(), out, DEFAULT_BASE_URL, { config: off });
+    const home = readFileSync(join(out, "index.html"), "utf8");
+    assert.ok(!home.includes("ga.js") && !home.includes("adsbygoogle"));
+  });
+
+  test("a bad config file is rejected with the reason", () => {
+    const path = join(repoRoot, "config.json");
+    const off = { enabled: false };
+    const cases = [
+      ["{", /cannot read/],
+      [{ adsense: off }, /must be true or false/],
+      [
+        {
+          googleAnalytics: { enabled: true, script: "http://x/ga.js" },
+          adsense: off,
+        },
+        /"googleAnalytics.script" must be an https URL/,
+      ],
+      [
+        { googleAnalytics: off, adsense: { enabled: true, client: "pub-123" } },
+        /"adsense.client" must be a publisher ID/,
+      ],
+    ];
+    for (const [content, reason] of cases) {
+      writeFileSync(
+        path,
+        typeof content === "string" ? content : JSON.stringify(content),
+      );
+      assert.throws(
+        () => loadConfig(path),
+        (error) => error instanceof UsageError && reason.test(error.message),
+        String(reason),
+      );
+    }
+    writeFileSync(path, JSON.stringify({ googleAnalytics: off, adsense: off }));
+    assert.deepEqual(loadConfig(path), {
+      analyticsScript: null,
+      adsenseClient: null,
+    });
   });
 });
 

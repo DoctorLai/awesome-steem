@@ -13,6 +13,7 @@ The website has no numbered releases. Its version is the date and short hash of 
 - Copy buttons after RPC node URLs, bot commands, and code blocks.
 - Search links: a `?q=` parameter, such as `?q=wallet`, runs that search when the page opens.
 - The version in the footer of every page.
+- Google Analytics on every page, loaded through `https://doctorlai.github.io/ga.js`, and Google AdSense on every page except the 404 page. `website/config.json` turns each on or off and holds the AdSense client ID; the build rejects an invalid value. PRIVACY.md describes both.
 - `sitemap.xml`, listing the home page and every section page.
 - README badges for CI, deployment, link checks, the website, the entry count, the license, activity, issues, pull requests, stars, forks, watchers, repository size, languages, Node.js, Prettier, privacy, and DeepWiki. `badges.yml` publishes the entry count and the JavaScript share of the code on the `badges` branch.
 - npm scripts: `ci`, `lint:fix`, `test:watch`, and `clean`.
