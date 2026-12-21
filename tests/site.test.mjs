@@ -15,10 +15,11 @@ import {
   vi,
 } from "vitest";
 
-import { DEFAULT_BASE_URL, buildSite, writeSite } from "../website/build.mjs";
+import { buildSite, writeSite } from "../website/build.mjs";
 import { FIXTURE, makeRepo } from "./fixtures.mjs";
 
 const PREFIX = "awesome-steem:";
+const BASE = new URL("/", window.location.href).href;
 let repoRoot;
 let site;
 let fetches;
@@ -27,7 +28,7 @@ beforeAll(() => {
   repoRoot = makeRepo();
   site = join(repoRoot, "_site");
   const pages = buildSite(FIXTURE, { repo: "owner/name", repoRoot });
-  writeSite(pages, site, DEFAULT_BASE_URL, {
+  writeSite(pages, site, BASE, {
     repo: "owner/name",
     commit: "0123456789abcdef0123456789abcdef01234567",
     date: "2026-12-18",
@@ -78,7 +79,13 @@ async function open(
 ) {
   fetches.length = 0;
   window.history.replaceState(null, "", `/${page}${query}${hash}`);
-  const html = edit(readFileSync(join(site, page, "index.html"), "utf8"));
+  // jsdom can't navigate to a different document. Capture the destination.
+  vi.stubGlobal(
+    "location",
+    Object.assign(new URL(document.URL), { replace: vi.fn() }),
+  );
+  const file = page === "404.html" ? page : join(page, "index.html");
+  const html = edit(readFileSync(join(site, file), "utf8"));
   const parsed = new DOMParser().parseFromString(html, "text/html");
   document.replaceChild(
     document.importNode(parsed.documentElement, true),
@@ -183,9 +190,9 @@ describe("search", () => {
 describe("interface language", () => {
   test("follows the browser language without saving it", async () => {
     await open("alpha/", { languages: ["zh-TW", "en"] });
-    await vi.waitFor(() =>
-      assert.equal($(".meta span").getAttribute("lang"), "zh-TW"),
-    );
+    assert.deepEqual(location.replace.mock.calls, [[`${BASE}zh-TW/alpha/`]]);
+    await open("zh-TW/alpha/");
+    assert.equal(document.documentElement.lang, "zh-TW");
     assert.equal(text(".meta span"), "4 個項目");
     assert.equal(text(".skip-link"), "跳至主要內容");
     assert.equal(text(".pager-next span"), "下一頁");
@@ -201,6 +208,7 @@ describe("interface language", () => {
       "https://github.com/owner/name/commit/0123456789abcdef0123456789abcdef01234567",
     );
     assert.equal($("#language-select").value, "zh-TW");
+    assert.deepEqual(fetches, []);
     assert.deepEqual(storedKeys(), []);
   });
 
@@ -216,8 +224,10 @@ describe("interface language", () => {
     };
     for (const [tag, code] of Object.entries(cases)) {
       await open("alpha/", { languages: ["xx", tag] });
-      await vi.waitFor(() =>
-        assert.equal($("#language-select").value, code, tag),
+      assert.deepEqual(
+        location.replace.mock.calls,
+        [[`${BASE}${code}/alpha/`]],
+        tag,
       );
     }
     await open("alpha/", { languages: ["xx-YY"] });
@@ -225,58 +235,77 @@ describe("interface language", () => {
     assert.ok(!fetches.some((path) => path.startsWith("/lang/")));
   });
 
-  test("a chosen language is saved and wins over the browser", async () => {
-    await open("alpha/", { languages: ["de"] });
-    await vi.waitFor(() => assert.equal(text(".pager-next span"), "Weiter"));
+  test("the picker preserves the search and anchor; explicit URLs win over preferences", async () => {
+    await open("de/alpha/", { query: "?q=three", hash: "#sub-part" });
     choose("fr");
-    await vi.waitFor(() => assert.equal(text(".pager-next span"), "Suivant"));
+    assert.deepEqual(location.replace.mock.calls, [
+      [`${BASE}fr/alpha/?q=three#sub-part`],
+    ]);
     assert.equal(localStorage.getItem(`${PREFIX}lang`), "fr");
 
     await open("alpha/", { languages: ["de"] });
-    await vi.waitFor(() => assert.equal(text(".pager-next span"), "Suivant"));
+    assert.deepEqual(location.replace.mock.calls, [[`${BASE}fr/alpha/`]]);
+    await open("de/alpha/");
+    assert.equal(text(".pager-next span"), "Weiter");
+    assert.equal(location.replace.mock.calls.length, 0);
     choose("en");
-    await vi.waitFor(() => assert.equal(text(".pager-next span"), "Next"));
-    assert.equal($(".pager-next span").hasAttribute("lang"), false);
+    assert.deepEqual(location.replace.mock.calls, [[`${BASE}alpha/`]]);
+    assert.equal(localStorage.getItem(`${PREFIX}lang`), "en");
     assert.deepEqual(storedKeys(), [`${PREFIX}lang`]);
   });
 
   test("right-to-left languages get dir and their plural forms", async () => {
-    await open("", { languages: ["ar"] });
-    await vi.waitFor(() =>
-      assert.equal($(".stats").getAttribute("dir"), "rtl"),
-    );
+    await open("ar/");
+    assert.equal(document.documentElement.dir, "rtl");
+    assert.equal($(".lead").dir, "ltr");
     assert.equal(text(".stats"), "5 عناصر في قسمين. اضغط / للبحث فيها كلها.");
     assert.ok($(".stats kbd"), "the key stays in its <kbd>");
   });
 
-  test("an open search is shown again in the new language", async () => {
-    await open("alpha/", { query: "?q=three" });
-    await vi.waitFor(() => assert.equal(text(".search-status"), "1 match."));
+  test("choosing English with storage blocked does not redirect back", async () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Storage blocked", "SecurityError");
+    });
+    await open("zh-TW/alpha/", { query: "?q=one" });
+    choose("en");
+    assert.deepEqual(location.replace.mock.calls, [
+      [`${BASE}alpha/?q=one&lang=en`],
+    ]);
+    await open("alpha/", { languages: ["zh-HK"], query: "?q=one&lang=en" });
+    assert.equal(location.replace.mock.calls.length, 0);
     choose("de");
-    await vi.waitFor(() => assert.equal(text(".search-status"), "1 Treffer."));
-    assert.equal($(".search-status").getAttribute("lang"), "de");
+    assert.deepEqual(location.replace.mock.calls, [[`${BASE}de/alpha/?q=one`]]);
   });
 
-  test("a message missing from an older language file stays in English", async () => {
+  test("localized search uses the shared index and links within the language", async () => {
+    await open("de/alpha/", { query: "?q=three" });
+    await vi.waitFor(() => assert.equal(text(".search-status"), "1 Treffer."));
+    assert.deepEqual(fetches, ["/search.json"]);
+    assert.equal($(".result-page").href, `${BASE}de/beta/`);
+  });
+
+  test("the shared 404 translates in place, falling back to English for missing messages", async () => {
     const german = JSON.parse(
       readFileSync(join(site, "lang", "de.json"), "utf8"),
     );
-    delete german.messages.next;
+    delete german.messages.notFound;
     serve({ "/lang/de.json": { body: german } });
-    await open("alpha/", { languages: ["de"] });
+    await open("404.html", { languages: ["de"] });
     await vi.waitFor(() =>
       assert.equal(text(".skip-link"), "Zum Inhalt springen"),
     );
-    assert.equal(text(".pager-next span"), "Next");
+    assert.equal(text("h1"), "Page not found");
+    assert.equal(location.replace.mock.calls.length, 0);
   });
 
-  test("a language that fails to load leaves the page in English", async () => {
+  test("a language that fails to load leaves the 404 in English", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     serve({ "/lang/de.json": { status: 404 } });
-    await open("alpha/", { languages: ["de"] });
-    await vi.waitFor(() => assert.ok(fetches.includes("/lang/de.json")));
+    await open("404.html");
     choose("de");
     await vi.waitFor(() => assert.equal($("#language-select").value, "en"));
-    assert.equal(text(".pager-next span"), "Next");
+    assert.equal(text("h1"), "Page not found");
+    assert.match(warn.mock.calls[0][1].message, /HTTP 404/);
   });
 });
 
@@ -357,7 +386,8 @@ describe("copy buttons", () => {
     const loose =
       "<ul>\n<li>\n<p><code>a</code> - One.</p>\n</li>\n<li>\n<p><code>b</code> - Two.</p>\n</li>\n</ul>\n";
     await open("beta/", {
-      edit: (html) => html.replace('<div class="markdown">\n', `$&${loose}`),
+      edit: (html) =>
+        html.replace(/<div class="markdown"[^>]*>\n/, `$&${loose}`),
     });
     assert.deepEqual(
       [...document.querySelectorAll(".copy-button")].map(
@@ -376,30 +406,15 @@ describe("copy buttons", () => {
 
 describe("old anchors", () => {
   test("redirect to their page; unknown and malformed anchors are ignored", async () => {
-    // jsdom cannot navigate: it reports location.replace() as an error event
-    // on its virtual console. Record those events instead of printing them.
-    const virtualConsole = globalThis.jsdom.virtualConsole;
-    const listeners = virtualConsole.listeners("jsdomError");
-    const navigations = [];
-    virtualConsole.removeAllListeners("jsdomError");
-    virtualConsole.on("jsdomError", (error) => navigations.push(error.message));
-    try {
-      await open("", { hash: "#sub-part" });
-      assert.deepEqual(navigations, [
-        "Not implemented: navigation to another Document",
-      ]);
-      // The script stops after it starts the redirect, so search stays hidden.
-      assert.equal($("[data-search]").hidden, true);
-      for (const hash of ["#constructor", "#%E0%A4%A", "#nowhere"]) {
-        await open("", { hash });
-        assert.equal($("[data-search]").hidden, false, hash);
-      }
-      assert.equal(navigations.length, 1);
-    } finally {
-      virtualConsole.removeAllListeners("jsdomError");
-      for (const listener of listeners) {
-        virtualConsole.on("jsdomError", listener);
-      }
+    await open("zh-CN/", { query: "?q=one", hash: "#sub-part" });
+    assert.deepEqual(location.replace.mock.calls, [
+      [`${BASE}zh-CN/alpha/?q=one#sub-part`],
+    ]);
+    assert.equal($("[data-search]").hidden, true);
+    for (const hash of ["#constructor", "#%E0%A4%A", "#nowhere"]) {
+      await open("", { hash });
+      assert.equal($("[data-search]").hidden, false, hash);
+      assert.equal(location.replace.mock.calls.length, 0);
     }
   });
 });

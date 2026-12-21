@@ -2,6 +2,9 @@
   "name": "Deutsch",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Ressourcen zur Steem-Blockchain",
+    "homeDescription": "Wallets, Blockexplorer, Börsen, Tools, RPC-Knoten und SDKs für die Steem-Blockchain finden.",
+    "sectionDescription": "Das Ressourcenverzeichnis zur Steem-Blockchain enthält im Abschnitt „{section}“ {entries}.",
     "skipLink": "Zum Inhalt springen",
     "searchLabel": "Alle Einträge durchsuchen",
     "searchPlaceholder": {

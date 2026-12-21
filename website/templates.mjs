@@ -2,8 +2,8 @@
 // Values interpolated into html`...` are escaped unless they come from html`...`
 // or safe(); arrays are concatenated.
 //
-// Interface text is English from website/lang/en.json, through context.i18n.t.
-// site.js translates it in the browser: an element with data-i18n="key" gets
+// Each page uses its own language through context.i18n.t. On the shared 404,
+// site.js translates in the browser: an element with data-i18n="key" gets
 // the message as its text, and data-i18n-placeholder, data-i18n-aria-label, or
 // data-i18n-title="key" set that attribute. data-count holds the number that
 // picks a plural form, and a child with data-slot="name" fills {name}.
@@ -108,34 +108,45 @@ const THEME_ICONS = safe(
     '<path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
 );
 
-function layout(context, { title, body, ads = true }) {
-  const {
-    site,
-    repo,
-    branch,
-    version,
-    assets,
-    root,
-    canonical,
-    description,
-    i18n,
-    config,
-  } = context;
-  const { t } = i18n;
-  const github = `https://github.com/${repo}`;
-  const indexing = canonical
-    ? html`  <link rel="canonical" href="${canonical}">
+function indexing({ site, page, baseUrl, languages, i18n }) {
+  const path = page ? `${page.slug}/` : "";
+  const canonical = `${baseUrl}${i18n.prefix}${path}`;
+  const topics = page
+    ? [page.title, ...page.subsections.map((heading) => heading.text)]
+    : site.pages.map((section) => section.title);
+  const keywords = [site.title, "Steem", i18n.t("resourceTopic"), ...topics];
+  const alternates = languages.map(
+    ({
+      code,
+      prefix,
+    }) => html`  <link rel="alternate" hreflang="${code}" href="${baseUrl}${prefix}${path}">
+`,
+  );
+  return html`  <meta name="keywords" content="${keywords.join(", ")}">
+  <link rel="canonical" href="${canonical}">
   <meta property="og:url" content="${canonical}">
-`
-    : html`  <meta name="robots" content="noindex">
+${alternates}  <link rel="alternate" hreflang="x-default" href="${baseUrl}${path}">
 `;
+}
+
+function layout(context, { title, description, body, notFound = false }) {
+  const { site, repo, branch, version, assets, root, languages, i18n, config } =
+    context;
+  const { t, code, dir, prefix } = i18n;
+  // Navigation stays in the current language. All languages share the assets and search index.
+  const sharedRoot = prefix ? `${root}../` : root;
+  const github = `https://github.com/${repo}`;
+  const links = notFound
+    ? html`  <meta name="robots" content="noindex">
+`
+    : indexing(context);
   // Third-party scripts from website/config.json; PRIVACY.md describes them.
   const analytics = config.analyticsScript
     ? html`  <script async src="${config.analyticsScript}"></script>
 `
     : "";
   const adsense =
-    ads && config.adsenseClient
+    !notFound && config.adsenseClient
       ? html`  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.adsenseClient}" crossorigin="anonymous"></script>
 `
       : "";
@@ -152,40 +163,40 @@ function layout(context, { title, body, ads = true }) {
       version: html`<span data-slot="version">${version.date}${commitLink}</span>`,
     },
   });
-  const languageOptions = i18n.languages.map(
+  const languageOptions = languages.map(
     (language) =>
-      html`        <option value="${language.code}" lang="${language.code}" dir="${language.dir}" data-src="${root}${language.file}"${language.code === "en" ? safe(" selected") : ""}>${language.name}</option>
+      html`        <option value="${language.code}" lang="${language.code}" dir="${language.dir}"${notFound ? html` data-src="${root}${language.file}"` : ""}${language.code === code ? safe(" selected") : ""}>${language.name}</option>
 `,
   );
   return html`<!doctype html>
-<html lang="en" data-root="${root}">
+<html lang="${code}" dir="${dir}" data-root="${root}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${description}">
-${indexing}  <meta property="og:type" content="website">
+${links}  <meta property="og:type" content="website">
   <meta property="og:site_name" content="${site.title}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#1a5099">
   <script>${THEME_SCRIPT}</script>
-  <link rel="icon" href="${root}assets/${assets["favicon.svg"]}" type="image/svg+xml">
-  <link rel="stylesheet" href="${root}assets/${assets["style.css"]}">
-  <script src="${root}assets/${assets["site.js"]}" defer></script>
+  <link rel="icon" href="${sharedRoot}assets/${assets["favicon.svg"]}" type="image/svg+xml">
+  <link rel="stylesheet" href="${sharedRoot}assets/${assets["style.css"]}">
+  <script src="${sharedRoot}assets/${assets["site.js"]}" defer></script>
 ${analytics}${adsense}</head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">${t("skipLink")}</a>
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="${root}">${site.title}</a>
-      <div class="search" data-search hidden>
+      <div class="search" data-search data-src="${sharedRoot}search.json" hidden>
         <label class="visually-hidden" for="search-input" data-i18n="searchLabel">${t("searchLabel")}</label>
         <input id="search-input" type="search" placeholder="${t("searchPlaceholder", site.entryCount)}" data-i18n-placeholder="searchPlaceholder" data-count="${site.entryCount}" autocomplete="off" spellcheck="false" aria-controls="search-results">
         <div id="search-results" class="search-results" hidden>
           <p class="search-status" role="status"></p>
-          <ul></ul>
+          <ul lang="en" dir="ltr"></ul>
         </div>
       </div>
       <button class="theme-toggle" type="button" aria-pressed="false" aria-label="${t("darkTheme")}" title="${t("darkTheme")}" data-i18n-aria-label="darkTheme" data-i18n-title="darkTheme" data-theme-toggle hidden>${THEME_ICONS}</button>
@@ -224,8 +235,8 @@ export function renderIndex(context) {
   const cards = site.pages.map(
     (page) => html`        <li>
           <a class="card" href="${root}${page.slug}/">
-            <span class="card-title">${page.title}</span>
-            <span class="card-text">${page.description}</span>
+            <span class="card-title" lang="en" dir="ltr">${page.title}</span>
+            <span class="card-text" lang="en" dir="ltr">${page.description}</span>
             ${counted(t, "entryCount", page.entries.length, html` class="card-count"`)}
           </a>
         </li>
@@ -258,7 +269,7 @@ export function renderIndex(context) {
   const body = html`  <main id="main" class="home">
     <section class="hero">
       <h1>${site.title}</h1>
-      <p class="lead">${site.descriptionHtml}</p>
+      <p class="lead" lang="en" dir="ltr">${site.descriptionHtml}</p>
       <p class="stats" data-i18n="stats">${stats}</p>
     </section>
     <section aria-labelledby="sections-heading">
@@ -273,7 +284,11 @@ ${cards}      </ul>
   </main>
   <script type="application/json" id="legacy-anchors">${scriptJson(legacyRedirects)}</script>
 `;
-  return layout(context, { title: site.title, body });
+  return layout(context, {
+    title: `${site.title} · ${t("resourceTopic")}`,
+    description: i18n.prefix ? t("homeDescription") : site.description,
+    body,
+  });
 }
 
 function sectionNav({ site, root, page, i18n }) {
@@ -324,21 +339,29 @@ ${nav}    </details>
 ${nav}    </aside>
     <main id="main" class="content">
       <header class="page-header">
-        <h1>${page.title}</h1>
-        <p class="lead">${page.descriptionHtml}</p>
+        <h1 lang="en" dir="ltr">${page.title}</h1>
+        <p class="lead" lang="en" dir="ltr">${page.descriptionHtml}</p>
         <p class="meta">
           ${counted(t, "entryCount", page.entries.length)}
           &middot; <a href="https://github.com/${repo}/blob/${branch}/README.md#${page.anchor}" data-i18n="viewInReadme">${t("viewInReadme")}</a>
         </p>
 ${onThisPage}      </header>
-      <div class="markdown">
+      <div class="markdown" lang="en" dir="ltr">
 ${page.bodyHtml}      </div>
       <nav class="pager" aria-label="${t("pagerLabel")}" data-i18n-aria-label="pagerLabel">
 ${prevLink}${nextLink}      </nav>
     </main>
   </div>
 `;
-  return layout(context, { title: `${page.title} · ${site.title}`, body });
+  return layout(context, {
+    title: `${page.title} · ${site.title}${i18n.prefix ? ` (${i18n.name})` : ""}`,
+    description: i18n.prefix
+      ? t("sectionDescription")
+          .replaceAll("{entries}", t("entryCount", page.entries.length))
+          .replaceAll("{section}", () => page.title)
+      : page.description,
+    body,
+  });
 }
 
 export function renderNotFound(context) {
@@ -368,7 +391,8 @@ ${cards}    </ul>
   // AdSense does not allow ads on screens without publisher content, such as error pages.
   return layout(context, {
     title: `${t("notFound")} · ${site.title}`,
+    description: `${t("notFound")}.`,
     body,
-    ads: false,
+    notFound: true,
   });
 }

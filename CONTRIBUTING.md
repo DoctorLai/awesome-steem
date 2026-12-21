@@ -34,8 +34,8 @@ Each `##` section of README.md is one page of the website. A section starts like
 *Public API (RPC) nodes for apps, and P2P seed nodes for steemd.*
 ```
 
-- The `<!-- page: ... -->` comment sets the page URL, here `/rpc_nodes/`. Use lowercase letters, digits, and underscores. Keep the slug when you rename a section, so existing links keep working.
-- The italic line is the page description. It is shown at the top of the page, on the home page card, and in the page's meta description.
+- The `<!-- page: ... -->` comment sets the page URL, here `/rpc_nodes/`. Use lowercase letters, digits, and underscores. Avoid language prefixes such as `de`. Keep the slug when you rename a section, so existing links keep working.
+- The italic line is the page description. It is shown at the top of the page, on the home page card, and in the English page's meta description.
 - `###` subsections are allowed. Their anchors work on the website too, for example `/exchanges/#sbd`.
 - Links to other sections, such as `[Wallets](#wallets)`, are rewritten to point at the right page.
 - When you add, rename, or reorder a `##` section, update the list under `## Contents`. `npm run toc` does it for you.
@@ -43,7 +43,9 @@ Each `##` section of README.md is one page of the website. A section starts like
 
 ## Translate the website
 
-The interface of the website, such as the search box, the buttons, and the footer, is translated in [website/lang/](website/lang/), one file per language, such as `de.json` or `zh-TW.json`. The list itself stays in English. The website uses the reader's browser language, and the footer has a menu to change it.
+The interface is translated in [website/lang/](website/lang/), one file per language. The list itself stays in English. The build writes the translated interface into the HTML. English keeps the original URLs, such as `/rpc_nodes/`. Other languages add a prefix, such as `/zh-CN/rpc_nodes/`. A language prefix takes priority over the footer menu's saved choice and the browser's language. When storage is blocked, the menu uses `?lang=en` to keep an explicit switch to English.
+
+Each page has a canonical URL, links to its language alternatives, and a sitemap entry. English meta descriptions come from README.md. Other languages use `homeDescription` and `sectionDescription`; `{section}` is the English heading and `{entries}` is the translated entry count. `resourceTopic` supplies the home page title and keywords alongside the README headings. Only the shared 404 page translates in the browser.
 
 - [en.json](website/lang/en.json) is the source. Every other file has the same message keys, and each message has the same `{placeholders}`, such as `{readme}` or `{query}`.
 - `name` is the name of the language in that language, shown in the menu. `dir` is `rtl` for Arabic, Persian, and Urdu, and `ltr` for the others.

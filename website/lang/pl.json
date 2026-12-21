@@ -2,6 +2,9 @@
   "name": "Polski",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Zasoby dla łańcucha bloków Steem",
+    "homeDescription": "Znajdź portfele, eksploratory bloków, giełdy, narzędzia, węzły RPC i zestawy SDK dla sieci Steem.",
+    "sectionDescription": "Sekcja „{section}” w katalogu zasobów dla sieci Steem: {entries}.",
     "skipLink": "Przejdź do treści",
     "searchLabel": "Szukaj we wszystkich wpisach",
     "searchPlaceholder": {

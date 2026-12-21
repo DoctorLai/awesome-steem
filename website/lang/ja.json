@@ -2,6 +2,9 @@
   "name": "日本語",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Steem ブロックチェーンのリソース",
+    "homeDescription": "Steem ブロックチェーンのウォレット、ブロックエクスプローラー、取引所、ツール、RPC ノード、SDK を探せます。",
+    "sectionDescription": "Steem ブロックチェーンのリソース一覧の「{section}」に掲載されている{entries}を紹介します。",
     "skipLink": "本文へスキップ",
     "searchLabel": "すべての項目を検索",
     "searchPlaceholder": { "other": "{count} 件の項目を検索" },

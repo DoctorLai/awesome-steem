@@ -2,6 +2,9 @@
   "name": "Nederlands",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Bronnen voor de Steem-blockchain",
+    "homeDescription": "Vind wallets, blockverkenners, handelsplatforms, hulpmiddelen, RPC-nodes en SDK’s voor de Steem-blockchain.",
+    "sectionDescription": "De rubriek ‘{section}’ in de bronnengids voor de Steem-blockchain bevat {entries}.",
     "skipLink": "Naar de inhoud",
     "searchLabel": "Alle items doorzoeken",
     "searchPlaceholder": {

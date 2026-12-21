@@ -2,6 +2,9 @@
   "name": "Bahasa Melayu",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Sumber rantaian blok Steem",
+    "homeDescription": "Cari dompet, peneroka blok, bursa, alat, nod RPC dan SDK untuk rantaian blok Steem.",
+    "sectionDescription": "Bahagian “{section}” dalam direktori sumber rantaian blok Steem: {entries}.",
     "skipLink": "Langkau ke kandungan",
     "searchLabel": "Cari dalam semua entri",
     "searchPlaceholder": { "other": "Cari dalam {count} entri" },

@@ -2,6 +2,9 @@
   "name": "Português",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Recursos para a blockchain Steem",
+    "homeDescription": "Encontre carteiras, exploradores de blocos, corretoras, ferramentas, nós RPC e SDKs para a blockchain Steem.",
+    "sectionDescription": "A seção “{section}” do diretório de recursos para a blockchain Steem contém {entries}.",
     "skipLink": "Pular para o conteúdo",
     "searchLabel": "Pesquisar em todas as entradas",
     "searchPlaceholder": {

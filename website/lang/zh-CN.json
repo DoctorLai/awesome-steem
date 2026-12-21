@@ -2,6 +2,9 @@
   "name": "简体中文",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Steem 区块链资源",
+    "homeDescription": "查找 Steem 区块链的钱包、区块浏览器、交易所、实用工具、RPC 节点和 SDK。",
+    "sectionDescription": "Steem 区块链资源目录的“{section}”分类共收录 {entries}。",
     "skipLink": "跳到正文",
     "searchLabel": "搜索所有条目",
     "searchPlaceholder": { "other": "搜索 {count} 个条目" },

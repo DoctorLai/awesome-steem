@@ -2,6 +2,9 @@
   "name": "Українська",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Ресурси для блокчейну Steem",
+    "homeDescription": "Знайдіть гаманці, оглядачі блоків, біржі, інструменти, вузли RPC та SDK для блокчейну Steem.",
+    "sectionDescription": "Розділ «{section}» у каталозі ресурсів для блокчейну Steem: {entries}.",
     "skipLink": "Перейти до вмісту",
     "searchLabel": "Пошук за всіма записами",
     "searchPlaceholder": {

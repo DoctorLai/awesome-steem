@@ -2,6 +2,9 @@
   "name": "العربية",
   "dir": "rtl",
   "messages": {
+    "resourceTopic": "موارد سلسلة كتل Steem",
+    "homeDescription": "تصفّح المحافظ ومستكشفات الكتل ومنصات التداول والأدوات وعُقد RPC وحزم تطوير البرمجيات لسلسلة كتل Steem.",
+    "sectionDescription": "قسم «{section}» في دليل موارد سلسلة كتل Steem: {entries}.",
     "skipLink": "انتقل إلى المحتوى",
     "searchLabel": "ابحث في كل العناصر",
     "searchPlaceholder": {

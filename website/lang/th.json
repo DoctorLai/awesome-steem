@@ -2,6 +2,9 @@
   "name": "ไทย",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "แหล่งข้อมูลบล็อกเชน Steem",
+    "homeDescription": "ค้นหากระเป๋าเงิน ตัวสำรวจบล็อก กระดานซื้อขาย เครื่องมือ โหนด RPC และ SDK สำหรับบล็อกเชน Steem",
+    "sectionDescription": "หมวดหมู่ {section} ในสารบัญแหล่งข้อมูลบล็อกเชน Steem มี {entries}",
     "skipLink": "ข้ามไปยังเนื้อหา",
     "searchLabel": "ค้นหารายการทั้งหมด",
     "searchPlaceholder": { "other": "ค้นหาจาก {count} รายการ" },

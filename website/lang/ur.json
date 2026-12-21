@@ -2,6 +2,9 @@
   "name": "اردو",
   "dir": "rtl",
   "messages": {
+    "resourceTopic": "Steem بلاک چین کے وسائل",
+    "homeDescription": "Steem بلاک چین کے لیے والیٹس، بلاک ایکسپلوررز، ایکسچینجز، ٹولز، RPC نوڈز اور SDK تلاش کریں۔",
+    "sectionDescription": "Steem بلاک چین کے وسائل کی فہرست میں «{section}» کا حصہ: {entries}۔",
     "skipLink": "مواد پر جائیں",
     "searchLabel": "تمام اندراجات میں تلاش کریں",
     "searchPlaceholder": {

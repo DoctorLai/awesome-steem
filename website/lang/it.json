@@ -2,6 +2,9 @@
   "name": "Italiano",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Risorse per la blockchain Steem",
+    "homeDescription": "Trova portafogli, esploratori di blocchi, piattaforme di scambio, strumenti, nodi RPC e SDK per la blockchain Steem.",
+    "sectionDescription": "La sezione «{section}» della raccolta di risorse per la blockchain Steem contiene {entries}.",
     "skipLink": "Vai al contenuto",
     "searchLabel": "Cerca in tutte le voci",
     "searchPlaceholder": {

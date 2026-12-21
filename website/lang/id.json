@@ -2,6 +2,9 @@
   "name": "Bahasa Indonesia",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Sumber daya blockchain Steem",
+    "homeDescription": "Temukan dompet, penjelajah blok, bursa, alat, node RPC, dan SDK untuk blockchain Steem.",
+    "sectionDescription": "Bagian “{section}” dalam direktori sumber daya blockchain Steem: {entries}.",
     "skipLink": "Lewati ke konten",
     "searchLabel": "Cari di semua entri",
     "searchPlaceholder": { "other": "Cari di {count} entri" },
