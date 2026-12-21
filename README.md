@@ -23,7 +23,6 @@
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://prettier.io)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Privacy policy](https://img.shields.io/badge/privacy-policy-blue)](PRIVACY.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/awesome-steem)
 
 <p align="center">
   <img src="https://steemyy.com/images/steem-crypto.png" alt="Steem logo" width="160">
@@ -31,7 +30,9 @@
 
 A curated list of resources for the [Steem](https://steem.com) blockchain: frontends, wallets, block explorers, tools, exchanges, witness tools, RPC nodes, and SDKs.
 
-The list is also published at <https://doctorlai.github.io/awesome-steem/>, with one page per section. For example, [RPC and Seed Nodes](https://doctorlai.github.io/awesome-steem/rpc_nodes/) is at `/rpc_nodes/`. The website searches every entry, and a search can be linked, such as [`?q=wallet`](https://doctorlai.github.io/awesome-steem/?q=wallet). It has a dark theme, copy buttons for RPC node URLs and commands, and an interface in 25 languages, including Simplified and Traditional Chinese. The entries themselves are in English.
+The list is also published at <https://doctorlai.github.io/awesome-steem/>, with one page per section. For example, [RPC and Seed Nodes](https://doctorlai.github.io/awesome-steem/rpc_nodes/) is at `/rpc_nodes/`. The website searches every entry, and a search can be linked, such as [`?q=wallet`](https://doctorlai.github.io/awesome-steem/?q=wallet). It has a dark theme and copy buttons for RPC node URLs and commands. Each of the 25 interface languages has its own URLs, including [Simplified Chinese](https://doctorlai.github.io/awesome-steem/zh-CN/) and [Traditional Chinese](https://doctorlai.github.io/awesome-steem/zh-TW/). The entries themselves are in English.
+
+[Ask DeepWiki](https://deepwiki.com/doctorlai/awesome-steem) about this repository.
 
 To add or fix an entry, read the [contribution guidelines](CONTRIBUTING.md) and open a pull request that edits this file.
 

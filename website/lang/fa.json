@@ -2,6 +2,9 @@
   "name": "فارسی",
   "dir": "rtl",
   "messages": {
+    "resourceTopic": "منابع بلاک‌چین Steem",
+    "homeDescription": "کیف پول‌ها، کاوشگرهای بلاک، صرافی‌ها، ابزارها، گره‌های RPC و کیت‌های توسعه نرم‌افزار برای بلاک‌چین Steem را بیابید.",
+    "sectionDescription": "بخش «{section}» در فهرست منابع بلاک‌چین Steem: {entries}.",
     "skipLink": "رفتن به محتوا",
     "searchLabel": "جستجو در همهٔ موارد",
     "searchPlaceholder": {

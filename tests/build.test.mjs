@@ -276,6 +276,55 @@ describe("output", () => {
       ],
     );
   });
+
+  test("localized source includes the interface, metadata and reciprocal language links", () => {
+    const out = join(repoRoot, "localized");
+    writeSite(build(), out, "https://example.com/list");
+    const read = (...path) => readFileSync(join(out, ...path), "utf8");
+    const en = read("alpha", "index.html");
+    const zh = read("zh-CN", "alpha", "index.html");
+    const english = "https://example.com/list/alpha/";
+    const chinese = "https://example.com/list/zh-CN/alpha/";
+    assert.ok(
+      en.includes('<meta name="description" content="Things for alpha.">'),
+    );
+    assert.ok(zh.includes('lang="zh-CN" dir="ltr"'));
+    assert.ok(zh.includes(">跳到正文</a>"));
+    assert.match(
+      zh,
+      /name="keywords" content="[^"]*区块链资源, Alpha Tools, Sub Part"/,
+    );
+    assert.match(
+      zh,
+      /name="description" content="[^"]*Alpha Tools[^"]*4 个条目/,
+    );
+    assert.match(
+      read("zh-CN", "index.html"),
+      /name="description" content="查找 Steem/,
+    );
+    for (const [html, url] of [
+      [en, english],
+      [zh, chinese],
+    ]) {
+      assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+      assert.ok(html.includes(`<meta property="og:url" content="${url}">`));
+      assert.ok(html.includes(`hreflang="en" href="${english}"`));
+      assert.ok(html.includes(`hreflang="x-default" href="${english}"`));
+      assert.ok(html.includes(`hreflang="zh-CN" href="${chinese}"`));
+      assert.ok(read("sitemap.xml").includes(`<loc>${url}</loc>`));
+    }
+    const missing = read("404.html");
+    assert.ok(missing.includes('name="robots" content="noindex"'));
+    assert.doesNotMatch(missing, /rel="canonical"|hreflang=/);
+  });
+
+  test("a section cannot overwrite a language's home page", () => {
+    const site = build(FIXTURE.replace("page: beta", "page: de"));
+    assert.throws(
+      () => writeSite(site, join(repoRoot, "collision"), DEFAULT_BASE_URL),
+      /page slug "de" conflicts with a language URL/,
+    );
+  });
 });
 
 describe("third-party scripts", () => {
@@ -383,6 +432,7 @@ describe("README.md", () => {
     const out = join(repoRoot, "_site");
     writeSite(site, out, DEFAULT_BASE_URL, { commit: "0".repeat(40) });
     assert.deepEqual(checkOutput(out, DEFAULT_BASE_URL), []);
+    assert.match(site.description, /Steem blockchain/);
     assert.ok(existsSync(join(out, "rpc_nodes", "index.html")));
     const index = JSON.parse(readFileSync(join(out, "search.json"), "utf8"));
     assert.equal(index.entries.length, site.entryCount);
@@ -416,14 +466,13 @@ describe("README.md", () => {
         used.add(key);
       }
     }
-    // site.js builds the search status and copy buttons from these messages.
-    const script = readFileSync(
-      join(LANG_DIR, "..", "assets", "site.js"),
-      "utf8",
-    );
-    for (const [, key] of script.matchAll(/\bt\("(\w+)"/g)) {
-      assert.ok(Object.hasOwn(messages, key), `site.js: ${key}`);
-      used.add(key);
+    // Metadata, search status and copy buttons don't have data-i18n attributes.
+    for (const file of ["templates.mjs", "assets/site.js"]) {
+      const script = readFileSync(join(LANG_DIR, "..", file), "utf8");
+      for (const [, key] of script.matchAll(/\bt\("(\w+)"/g)) {
+        assert.ok(Object.hasOwn(messages, key), `${file}: ${key}`);
+        used.add(key);
+      }
     }
     assert.deepEqual(
       Object.keys(messages).filter((key) => !used.has(key)),

@@ -2,6 +2,9 @@
   "name": "Filipino",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Mga mapagkukunan para sa Steem blockchain",
+    "homeDescription": "Maghanap ng mga wallet, block explorer, palitan, tool, RPC node at SDK para sa Steem blockchain.",
+    "sectionDescription": "Seksyong “{section}” sa direktoryo ng mga mapagkukunan para sa Steem blockchain: {entries}.",
     "skipLink": "Lumaktaw sa nilalaman",
     "searchLabel": "Hanapin sa lahat ng item",
     "searchPlaceholder": {

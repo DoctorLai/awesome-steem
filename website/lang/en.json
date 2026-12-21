@@ -2,6 +2,9 @@
   "name": "English",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Steem blockchain resources",
+    "homeDescription": "Find wallets, block explorers, exchanges, tools, RPC nodes and SDKs for the Steem blockchain.",
+    "sectionDescription": "{section}: {entries} in the Steem blockchain resource directory.",
     "skipLink": "Skip to content",
     "searchLabel": "Search all entries",
     "searchPlaceholder": {

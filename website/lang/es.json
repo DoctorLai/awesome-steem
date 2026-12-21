@@ -2,6 +2,9 @@
   "name": "Español",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Recursos para la cadena de bloques Steem",
+    "homeDescription": "Encuentra monederos, exploradores de bloques, plataformas de intercambio, herramientas, nodos RPC y SDK para Steem.",
+    "sectionDescription": "Sección «{section}» del directorio de recursos para la cadena de bloques Steem: {entries}.",
     "skipLink": "Saltar al contenido",
     "searchLabel": "Buscar en todas las entradas",
     "searchPlaceholder": {

@@ -2,6 +2,9 @@
   "name": "Türkçe",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Steem blok zinciri kaynakları",
+    "homeDescription": "Steem blok zinciri için cüzdanlar, blok gezginleri, borsalar, araçlar, RPC düğümleri ve SDK’lar bulun.",
+    "sectionDescription": "Steem blok zinciri kaynak dizinindeki “{section}” bölümü: {entries}.",
     "skipLink": "İçeriğe atla",
     "searchLabel": "Tüm kayıtlarda ara",
     "searchPlaceholder": {

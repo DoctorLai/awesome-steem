@@ -4,6 +4,13 @@ Notable changes to the list, the website, and the tooling. The [commit history](
 
 The website has no numbered releases. Its version is the date and short hash of the commit it was built from, shown in the footer of every page, such as `Version: 2026-12-18 (4eb0af0)`. The sections below are dated the same way.
 
+## 2026-12-21
+
+### Changed
+
+- The build writes the interface in all 25 languages to HTML. Each page has its own URL, description, keywords, canonical link, language alternatives, and sitemap entry. The resource list stays in English.
+- A text link replaces the broken Ask DeepWiki badge in README.md.
+
 ## 2026-12-18
 
 ### Added

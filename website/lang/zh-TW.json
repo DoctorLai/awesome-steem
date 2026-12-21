@@ -2,6 +2,9 @@
   "name": "繁體中文",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Steem 區塊鏈資源",
+    "homeDescription": "尋找 Steem 區塊鏈的錢包、區塊瀏覽器、交易所、實用工具、RPC 節點和 SDK。",
+    "sectionDescription": "Steem 區塊鏈資源目錄的「{section}」分類共收錄 {entries}。",
     "skipLink": "跳至主要內容",
     "searchLabel": "搜尋所有項目",
     "searchPlaceholder": { "other": "搜尋 {count} 個項目" },

@@ -2,6 +2,9 @@
   "name": "Tiếng Việt",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Tài nguyên cho blockchain Steem",
+    "homeDescription": "Tìm ví, trình khám phá khối, sàn giao dịch, công cụ, nút RPC và SDK cho blockchain Steem.",
+    "sectionDescription": "Mục “{section}” trong danh mục tài nguyên cho blockchain Steem: {entries}.",
     "skipLink": "Chuyển đến nội dung",
     "searchLabel": "Tìm trong tất cả mục",
     "searchPlaceholder": { "other": "Tìm trong {count} mục" },

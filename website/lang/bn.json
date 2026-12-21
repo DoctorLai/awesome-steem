@@ -2,6 +2,9 @@
   "name": "বাংলা",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Steem ব্লকচেইনের রিসোর্স",
+    "homeDescription": "Steem ব্লকচেইনের জন্য ওয়ালেট, ব্লক এক্সপ্লোরার, এক্সচেঞ্জ, টুল, RPC নোড ও SDK খুঁজুন।",
+    "sectionDescription": "Steem ব্লকচেইনের রিসোর্স তালিকার «{section}» বিভাগে রয়েছে {entries}।",
     "skipLink": "মূল বিষয়বস্তুতে যান",
     "searchLabel": "সব এন্ট্রিতে খুঁজুন",
     "searchPlaceholder": {

@@ -42,7 +42,12 @@ import { parseArgs } from "node:util";
 
 import MarkdownIt from "markdown-it";
 
-import { TranslationError, loadLanguages, translator } from "./i18n.mjs";
+import {
+  SOURCE_LANGUAGE,
+  TranslationError,
+  loadLanguages,
+  translator,
+} from "./i18n.mjs";
 import {
   escapeHtml,
   renderIndex,
@@ -737,22 +742,29 @@ function today() {
 }
 
 export function normalizeBaseUrl(baseUrl) {
-  const url = (baseUrl ?? "").trim() || DEFAULT_BASE_URL;
-  const scheme = splitUrl(url).scheme.toLowerCase();
-  if (scheme !== "http" && scheme !== "https") {
+  const input = (baseUrl ?? "").trim() || DEFAULT_BASE_URL;
+  const url = URL.parse(input);
+  if (
+    !url ||
+    !/^https?:\/\//i.test(input) ||
+    url.username ||
+    url.password ||
+    /[?#]/.test(input)
+  ) {
     throw new UsageError(
-      `--base-url must be an http(s) URL, got ${JSON.stringify(url)}`,
+      "--base-url must be an http(s) URL without credentials, query, or fragment",
     );
   }
-  return url.endsWith("/") ? url : `${url}/`;
+  url.pathname = url.pathname.replace(/\/+$/, "") + "/";
+  return url.href;
 }
 
-/** Returns sitemap.xml for the home page and every section page. */
-export function sitemap(site, baseUrl, date) {
-  const urls = [
-    baseUrl,
-    ...site.pages.map((page) => `${baseUrl}${page.slug}/`),
-  ];
+/** Returns sitemap.xml for the home page and every section in each language. */
+export function sitemap(site, baseUrl, date, prefixes = [""]) {
+  const urls = prefixes.flatMap((prefix) => [
+    baseUrl + prefix,
+    ...site.pages.map((page) => `${baseUrl}${prefix}${page.slug}/`),
+  ]);
   const items = urls.map(
     (url) =>
       `  <url><loc>${escapeHtml(url)}</loc><lastmod>${date}</lastmod></url>\n`,
@@ -764,15 +776,16 @@ export function sitemap(site, baseUrl, date) {
   );
 }
 
-/** Writes the language files to outDir/lang/; returns them for the language menu. */
+/** The single GitHub Pages 404 still needs the language files at runtime. */
 function writeLanguages(languages, outDir) {
-  return languages.map(({ code, name, dir, messages }) => {
+  return languages.map((language) => {
+    const { code, dir, messages } = language;
     const content = JSON.stringify({ dir, messages });
     write(join(outDir, "lang", `${code}.json`), content);
     return {
-      code,
-      name,
-      dir,
+      ...language,
+      t: translator(language),
+      prefix: code === SOURCE_LANGUAGE ? "" : `${code}/`,
       file: `lang/${code}.json?v=${contentHash(content)}`,
     };
   });
@@ -823,6 +836,7 @@ export function loadConfig(path = CONFIG) {
 /**
  * Writes the HTML pages, assets, language files, search index, and sitemap
  * into outDir. `commit` and `date` (YYYY-MM-DD) are the version in the footer.
+ * Returns the normalized base URL and number of indexable pages.
  */
 export function writeSite(
   site,
@@ -836,9 +850,14 @@ export function writeSite(
     config = loadConfig(),
   } = {},
 ) {
-  const english = languages.find((language) => language.code === "en");
-  if (!english) {
+  baseUrl = normalizeBaseUrl(baseUrl);
+  if (!languages.some(({ code }) => code === SOURCE_LANGUAGE)) {
     throw new TranslationError("website/lang", "en.json is missing");
+  }
+  for (const { code } of languages) {
+    if (code !== SOURCE_LANGUAGE && site.pages.some((p) => p.slug === code)) {
+      throw new UsageError(`page slug "${code}" conflicts with a language URL`);
+    }
   }
   prepareOutput(outDir);
   const assetsDir = join(WEBSITE, "assets");
@@ -850,56 +869,58 @@ export function writeSite(
       assets[entry.name] = `${entry.name}?v=${hash}`;
     }
   }
-  const i18n = {
-    t: translator(english),
-    messages: english.messages,
-    languages: writeLanguages(languages, outDir),
-  };
+  const editions = writeLanguages(languages, outDir);
   const common = {
     site,
     repo,
     branch: BRANCH,
     version: { commit, date },
     assets,
-    i18n,
+    languages: editions,
+    baseUrl,
     config,
   };
-  write(
-    join(outDir, "index.html"),
-    renderIndex({
-      ...common,
-      root: "./",
-      canonical: baseUrl,
-      description: site.description,
-      legacyRedirects: legacyRedirects(site),
-    }),
-  );
-  site.pages.forEach((page, i) => {
+  const redirects = legacyRedirects(site);
+  for (const i18n of editions) {
+    const dir = join(outDir, i18n.prefix);
     write(
-      join(outDir, page.slug, "index.html"),
-      renderPage({
-        ...common,
-        root: "../",
-        page,
-        prev: site.pages[i - 1] ?? null,
-        next: site.pages[i + 1] ?? null,
-        canonical: `${baseUrl}${page.slug}/`,
-        description: page.description,
-      }),
+      join(dir, "index.html"),
+      renderIndex({ ...common, i18n, root: "./", legacyRedirects: redirects }),
     );
-  });
+    site.pages.forEach((page, i) => {
+      write(
+        join(dir, page.slug, "index.html"),
+        renderPage({
+          ...common,
+          i18n,
+          root: "../",
+          page,
+          prev: site.pages[i - 1] ?? null,
+          next: site.pages[i + 1] ?? null,
+        }),
+      );
+    });
+  }
   // GitHub Pages serves 404.html at any missing path, so its links must be absolute.
   write(
     join(outDir, "404.html"),
     renderNotFound({
       ...common,
+      i18n: editions.find(({ code }) => code === SOURCE_LANGUAGE),
       root: splitUrl(baseUrl).path,
-      canonical: null,
-      description: "Page not found.",
     }),
   );
   write(join(outDir, "search.json"), JSON.stringify(searchIndex(site)));
-  write(join(outDir, "sitemap.xml"), sitemap(site, baseUrl, date));
+  write(
+    join(outDir, "sitemap.xml"),
+    sitemap(
+      site,
+      baseUrl,
+      date,
+      editions.map((language) => language.prefix),
+    ),
+  );
+  return { baseUrl, pageCount: (site.pages.length + 1) * editions.length };
 }
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
@@ -1138,10 +1159,12 @@ export function main(argv = process.argv.slice(2), { readme = README } = {}) {
   }
 
   const out = resolve(args.out);
-  let baseUrl;
+  let result;
   try {
-    baseUrl = normalizeBaseUrl(args["base-url"]);
-    writeSite(site, out, baseUrl, { repo: args.repo, ...buildVersion() });
+    result = writeSite(site, out, args["base-url"], {
+      repo: args.repo,
+      ...buildVersion(),
+    });
   } catch (error) {
     if (error instanceof UsageError || error instanceof TranslationError) {
       console.error(`error: ${error.message}`);
@@ -1149,6 +1172,7 @@ export function main(argv = process.argv.slice(2), { readme = README } = {}) {
     }
     throw error;
   }
+  const { baseUrl, pageCount } = result;
   const problems = checkOutput(out, baseUrl);
   for (const problem of problems) {
     console.error(`error: broken link in generated site: ${problem}`);
@@ -1157,7 +1181,7 @@ export function main(argv = process.argv.slice(2), { readme = README } = {}) {
     return 1;
   }
   console.log(
-    `Wrote ${site.pages.length} pages with ${site.entryCount} entries to ${out} for ${baseUrl}`,
+    `Wrote ${pageCount} pages with ${site.entryCount} entries to ${out} for ${baseUrl}`,
   );
   return 0;
 }

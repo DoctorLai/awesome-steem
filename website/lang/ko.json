@@ -2,6 +2,9 @@
   "name": "한국어",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Steem 블록체인 자료",
+    "homeDescription": "Steem 블록체인용 지갑, 블록 탐색기, 거래소, 도구, RPC 노드와 SDK를 찾아보세요.",
+    "sectionDescription": "Steem 블록체인 자료 목록의 ‘{section}’ 섹션: {entries}.",
     "skipLink": "본문으로 건너뛰기",
     "searchLabel": "모든 항목 검색",
     "searchPlaceholder": { "other": "항목 {count}개 검색" },

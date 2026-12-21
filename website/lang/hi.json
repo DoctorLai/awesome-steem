@@ -2,6 +2,9 @@
   "name": "हिन्दी",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Steem ब्लॉकचेन के संसाधन",
+    "homeDescription": "Steem ब्लॉकचेन के लिए वॉलेट, ब्लॉक एक्सप्लोरर, एक्सचेंज, टूल, RPC नोड और SDK खोजें।",
+    "sectionDescription": "Steem ब्लॉकचेन की संसाधन सूची का “{section}” अनुभाग: {entries}।",
     "skipLink": "मुख्य सामग्री पर जाएँ",
     "searchLabel": "सभी प्रविष्टियाँ खोजें",
     "searchPlaceholder": {

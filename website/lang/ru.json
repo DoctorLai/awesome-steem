@@ -2,6 +2,9 @@
   "name": "Русский",
   "dir": "ltr",
   "messages": {
+    "resourceTopic": "Ресурсы для блокчейна Steem",
+    "homeDescription": "Найдите кошельки, обозреватели блоков, биржи, инструменты, узлы RPC и SDK для блокчейна Steem.",
+    "sectionDescription": "Раздел «{section}» в каталоге ресурсов для блокчейна Steem: {entries}.",
     "skipLink": "Перейти к содержимому",
     "searchLabel": "Поиск по всем записям",
     "searchPlaceholder": {

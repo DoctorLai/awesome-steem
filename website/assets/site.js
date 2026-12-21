@@ -1,6 +1,6 @@
 // Awesome Steem site script. The site works without it; it adds:
 // 1. Redirects from anchors of the old single-page site (e.g. /#swap-tools) to their new pages.
-// 2. The interface in the reader's language, from lang/<code>.json (see website/i18n.mjs).
+// 2. Navigation to the reader's language, or translation in place on the shared 404.
 // 3. A switch between the light and dark theme.
 // 4. Copy buttons for values such as RPC node URLs, and for code blocks.
 // 5. Search over every entry, using search.json written by website/build.mjs.
@@ -56,17 +56,23 @@
       // A malformed escape such as #%E0 is not an old anchor.
     }
     if (anchor !== null && has(redirects, anchor)) {
-      location.replace(root + redirects[anchor]);
+      var target = new URL(root + redirects[anchor], location.href);
+      target.search = location.search;
+      location.replace(target.href);
       return;
     }
   }
 
-  // 2. Interface language. The page is in English; other languages load on demand.
+  // 2. Interface language. The build embeds the messages for the current page.
 
-  var english = readJson("i18n-source") || {};
-  var language = { code: "en", dir: "ltr", messages: english };
+  var source = readJson("i18n-source") || {};
+  var language = {
+    code: document.documentElement.lang,
+    dir: document.documentElement.dir,
+    messages: source,
+  };
   var loading = {};
-  var wanted = "en";
+  var wanted = language.code;
   var languageListeners = [];
   var picker = document.querySelector("[data-language-picker]");
   var select = picker ? picker.querySelector("select") : null;
@@ -97,7 +103,7 @@
       : undefined;
     if (message === undefined) {
       code = "en";
-      message = has(english, key) ? english[key] : undefined;
+      message = has(source, key) ? source[key] : undefined;
     }
     if (message && typeof message === "object") {
       message = message[pluralForm(code, count)] || message.other;
@@ -184,7 +190,7 @@
 
   function loadLanguage(code) {
     if (code === "en") {
-      return Promise.resolve({ dir: "ltr", messages: english });
+      return Promise.resolve({ dir: "ltr", messages: source });
     }
     if (!loading[code]) {
       var url = languageUrl(code);
@@ -204,18 +210,39 @@
   }
 
   function setLanguage(code) {
-    wanted = code;
-    return loadLanguage(code).then(function (data) {
-      if (wanted !== code) {
-        return; // A later choice replaced this one.
+    var alternate = document.querySelector('link[hreflang="' + code + '"]');
+    if (alternate) {
+      var url = new URL(alternate.href);
+      url.search = location.search;
+      url.hash = location.hash;
+      // English has no path prefix. If storage is blocked, make the choice
+      // explicit so the browser preference doesn't immediately redirect back.
+      if (code === "en" && storageGet("lang") !== "en") {
+        url.searchParams.set("lang", "en");
+      } else if (url.searchParams.get("lang") === "en") {
+        url.searchParams.delete("lang");
       }
-      language = {
-        code: code,
-        dir: data.dir === "rtl" ? "rtl" : "ltr",
-        messages: data.messages || {},
-      };
-      translatePage();
-    });
+      location.replace(url.href);
+      return;
+    }
+    // GitHub Pages serves one 404.html at any missing URL. Keep that URL intact.
+    wanted = code;
+    loadLanguage(code)
+      .then(function (data) {
+        if (wanted !== code) {
+          return; // A later choice replaced this one.
+        }
+        language = {
+          code: code,
+          dir: data.dir === "rtl" ? "rtl" : "ltr",
+          messages: data.messages || {},
+        };
+        translatePage();
+      })
+      .catch(function (error) {
+        if (wanted === code) select.value = language.code;
+        console.warn("Cannot load language " + code, error);
+      });
   }
 
   // Returns the code in available that best matches a BCP 47 tag, or null.
@@ -247,8 +274,11 @@
     return matches.length ? matches[0] : null;
   }
 
-  // A saved choice wins; then the browser's languages, in order; then English.
+  // On unprefixed URLs, prefer an explicit choice, then the browser's languages.
   function preferredLanguage(available) {
+    if (new URL(location.href).searchParams.get("lang") === "en") {
+      return "en";
+    }
     var saved = storageGet("lang");
     if (saved && available.indexOf(saved) !== -1) {
       return saved;
@@ -270,19 +300,16 @@
     var available = Array.prototype.map.call(select.options, function (option) {
       return option.value;
     });
-    var initial = preferredLanguage(available);
     picker.hidden = false;
-    if (initial !== "en") {
-      setLanguage(initial).catch(function () {
-        // The page stays in English.
-      });
+    // A link to a particular translation wins over browser and saved preferences.
+    if (language.code === "en") {
+      var initial = preferredLanguage(available);
+      if (initial !== "en") setLanguage(initial);
     }
     select.addEventListener("change", function () {
       var code = select.value;
       storageSet("lang", code);
-      setLanguage(code).catch(function () {
-        select.value = language.code;
-      });
+      setLanguage(code);
     });
   }
 
@@ -328,6 +355,7 @@
     button.className = "copy-button";
     button.setAttribute("data-i18n", "copy");
     button.textContent = t("copy");
+    markLanguage(button);
     button.addEventListener("click", function () {
       navigator.clipboard.writeText(text).then(
         function () {
@@ -384,7 +412,7 @@
 
     function load() {
       if (!index) {
-        index = fetch(root + "search.json")
+        index = fetch(box.getAttribute("data-src"))
           .then(function (response) {
             if (!response.ok) {
               throw new Error("search.json: HTTP " + response.status);

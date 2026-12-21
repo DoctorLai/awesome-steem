@@ -137,7 +137,7 @@ kbd {
 
 .skip-link {
   position: absolute;
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: -10rem;
   z-index: 100;
   padding: 0.5rem 1rem;
@@ -185,14 +185,14 @@ kbd {
   display: inline-block;
   width: 0.7em;
   height: 0.7em;
-  margin-right: 0.5em;
+  margin-inline-end: 0.5em;
   border-radius: 3px;
   background: linear-gradient(135deg, #4ba2f2, #1a5099);
   vertical-align: -0.02em;
 }
 
 .header-link {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--muted);
   text-decoration: none;
   font-size: 0.95rem;
@@ -211,7 +211,7 @@ kbd {
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0;
   color: var(--muted);
   background: none;
@@ -221,11 +221,11 @@ kbd {
 }
 
 .theme-toggle + .header-link {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .theme-toggle[hidden] + .header-link {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .theme-toggle:hover {
@@ -275,7 +275,7 @@ kbd {
 .search-results {
   position: absolute;
   top: calc(100% + 0.5rem);
-  left: 0;
+  inset-inline-start: 0;
   width: min(36rem, calc(100vw - 2.5rem));
   max-height: min(70vh, 34rem);
   overflow-y: auto;
@@ -637,8 +637,8 @@ kbd {
 }
 
 .pager-next {
-  margin-left: auto;
-  text-align: right;
+  margin-inline-start: auto;
+  text-align: end;
 }
 
 /* Footer */

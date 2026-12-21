@@ -142,12 +142,16 @@ describe("command line", () => {
         "<loc>http://localhost:9000/alpha/</loc><lastmod>2026-12-18</lastmod>",
       ),
     );
-    assert.match(output.log.at(-1), /^Wrote 2 pages with 5 entries to /);
+    assert.match(output.log.at(-1), /^Wrote 75 pages with 5 entries to /);
   });
 
-  test("a non-HTTP base URL is rejected", () => {
-    const out = join(dir, "ftp-site");
-    const code = main(["--out", out, "--base-url", "ftp://example.com/"], {
+  test.each([
+    "ftp://example.com/",
+    "https://",
+    "https://example.com/?q=x",
+    "https://example.com/#x",
+  ])("rejects an invalid canonical base URL: %s", (url) => {
+    const code = main(["--out", join(dir, "bad-url"), "--base-url", url], {
       readme: readme(FIXTURE),
     });
     assert.equal(code, 1);
