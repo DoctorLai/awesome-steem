@@ -169,7 +169,7 @@ function layout(context, { title, description, body, notFound = false }) {
 `,
   );
   return html`<!doctype html>
-<html lang="${code}" dir="${dir}" data-root="${root}">
+<html lang="${code}" dir="${dir}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
