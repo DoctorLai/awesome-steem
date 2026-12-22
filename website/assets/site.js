@@ -11,7 +11,8 @@
   "use strict";
 
   var STORAGE_PREFIX = "awesome-steem:";
-  var root = document.documentElement.getAttribute("data-root") || "./";
+  // The header links to the home page in the current language.
+  var root = document.querySelector(".brand").getAttribute("href");
 
   function has(object, key) {
     return Object.prototype.hasOwnProperty.call(object, key);

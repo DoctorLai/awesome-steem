@@ -4,6 +4,18 @@ Notable changes to the list, the website, and the tooling. The [commit history](
 
 The website has no numbered releases. Its version is the date and short hash of the commit it was built from, shown in the footer of every page, such as `Version: 2026-12-18 (4eb0af0)`. The sections below are dated the same way.
 
+## 2026-12-22
+
+### Changed
+
+- PRIVACY.md says how third-party ad vendors use cookies, and how to opt out of personalized ads and Google Analytics.
+- README.md folds the badges for repository activity and languages.
+
+### Fixed
+
+- The documented Node.js minimum, 22.13, was too old for jsdom 31, so the page script tests did not start. It is now 22.22.2, 24.15, or 26.
+- `site.js` reads the path to the home page from the header link instead of a `data-root` attribute, which code scanning reported as a cross-site scripting risk. The build wrote that attribute, so visitors could not change it.
+
 ## 2026-12-21
 
 ### Changed

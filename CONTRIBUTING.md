@@ -55,7 +55,7 @@ Each page has a canonical URL, links to its language alternatives, and a sitemap
 
 ## Develop the website
 
-You need Node.js 22.13 or newer. [website/build.mjs](website/build.mjs) builds the site with [markdown-it](https://github.com/markdown-it/markdown-it), its only runtime dependency; the others are development tools.
+You need Node.js 22 (22.22.2 or newer), 24 (24.15 or newer), or 26 and later, the versions jsdom supports. [website/build.mjs](website/build.mjs) builds the site with [markdown-it](https://github.com/markdown-it/markdown-it), its only runtime dependency; the others are development tools.
 
 ```bash
 npm ci                 # install dependencies
